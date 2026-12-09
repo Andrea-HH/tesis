@@ -1,5 +1,5 @@
 # Único repositorio: Andrea-HH/tesis. Se conservan archivos privados en local.
-# Solo las 385 rutas revisadas de diccionarios/cierre_publicacion.json se sincronizan.
+# Solo las 368 rutas revisadas de diccionarios/cierre_publicacion.json se sincronizan.
 # Para autorizar una ruta nueva: revisar contenido y actualizar manifiesto y esta lista.
 # No usar git add -f para archivos fuera del manifiesto.
 *
@@ -176,25 +176,18 @@
 !/resultados/figuras/trayectorias_salud__evolucion.png
 !/resultados/figuras/trayectorias_salud__multivisita.png
 !/resultados/figuras/trayectorias_salud__seleccion.png
-!/scripts/audit_longitudinal_feasibility.py
-!/scripts/audit_quality_release.py
 !/scripts/audit_statistical_quality.py
 !/scripts/build_benefit_transitions_notebook.py
 !/scripts/build_cp1_notebook.py
 !/scripts/build_cp1_review.py
 !/scripts/build_documentary_notebook.py
 !/scripts/build_economic_protection_notebook.py
-!/scripts/build_independent_eda_notebook.py
-!/scripts/build_integration_notebook.py
-!/scripts/build_k2021_notebook.py
 !/scripts/build_longitudinal_health_notebook.py
 !/scripts/build_main_notebooks.py
 !/scripts/build_monetary_policy_notebook.py
 !/scripts/build_national_catalog.py
 !/scripts/build_ownership_notebook.py
-!/scripts/build_pension_exploration_reports.py
 !/scripts/build_pension_health_outputs.py
-!/scripts/build_pension_inventory_notebook.py
 !/scripts/build_protection_notebook.py
 !/scripts/build_report_pdf.py
 !/scripts/build_selection_mortality_notebook.py
@@ -224,20 +217,11 @@
 !/scripts/export_selection_mortality_report.py
 !/scripts/extend_pension_profiles.py
 !/scripts/inventory_pension_sources.py
-!/scripts/investigate_n_res.py
 !/scripts/map_pension_concepts.py
 !/scripts/pension_population_flow.py
 !/scripts/pension_spouse_denominators.py
 !/scripts/prepare_eda_contracts.py
-!/scripts/prepare_monetary_sources.py
-!/scripts/prepare_public_release.py
 !/scripts/prepare_quality_release.py
-!/scripts/reconcile_manuscript.py
-!/scripts/refresh_k2021_metadata.py
-!/scripts/reorganize_project.py
-!/scripts/review_b01.py
-!/scripts/review_documentary_artifacts.py
-!/scripts/review_k2021_universes.py
 !/scripts/run_benefit_transitions.py
 !/scripts/run_central_analysis.py
 !/scripts/run_cp1.py
@@ -253,7 +237,6 @@
 !/scripts/run_pension_ownership_audit.py
 !/scripts/run_protection_eda.py
 !/scripts/run_selection_mortality.py
-!/scripts/snapshot_statistical_quality.py
 !/scripts/supplement_pension_univariates.py
 !/scripts/validate_benefit_transitions.py
 !/scripts/validate_central_analysis.py
