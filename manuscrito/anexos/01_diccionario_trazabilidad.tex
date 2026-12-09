@@ -1,0 +1,275 @@
+\chapter{Diccionario operacional y trazabilidad de las variables}
+\label{an:diccionario-trazabilidad}
+
+\section{Propósito y niveles de información}
+
+Este anexo documenta las variables utilizadas en la tesis y su relación con
+los nombres conservados en el proyecto. Distingue cuatro niveles: campos
+originales de ENASEM, indicadores de ENASEMsimple, auxiliares de titularidad
+y variables calculadas para los contrastes. El nombre de una columna no
+certifica por sí solo su comparabilidad temporal. Las definiciones del
+proveedor y los cuestionarios constituyen las fuentes documentales, los
+contratos del proyecto especifican cómo se aplicaron a estas comparaciones
+\citep{enasem2025simple,enasemcomparacion2021,inegi2021k}.
+
+La documentación técnica de referencia comprende
+\path{diccionarios/diccionario_integrado.json},
+\path{diccionarios/contratos_enasemsimple.json},
+\path{diccionarios/integracion__titularidad__diccionario_auxiliares.json},
+\path{diccionarios/armonizacion_pensiones.json} y
+\path{diccionarios/contrato_transiciones_montos_pensionarios.json}.
+El diccionario integrado conserva procedencia, variable original, producto,
+etiqueta, formato y campo auxiliar de faltantes. La descripción siguiente
+selecciona los campos necesarios para comprender la tesis y no reproduce
+las miles de columnas económicas enlazadas que no intervienen en sus
+estimandos.
+
+\section{Identificación, calendario y población}
+
+La unidad de la base maestra es persona-ronda. La función
+\path{person_id} de \path{src/tesis_enasem/integration.py} construye
+\texttt{id} concatenando \texttt{cunicah}, dos puntos y \texttt{np}.
+Conserva las cadenas originales y rechaza claves incompletas o componentes
+numéricos no enteros. No completa identificadores por edad, sexo u orden
+de las filas. La unicidad requerida es la de \texttt{id} y \texttt{ronda}.
+El folio \texttt{cunicah} se emplea también como agrupamiento de
+sensibilidad, pero no se interpreta automáticamente como hogar actual o
+unidad primaria de muestreo.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{p{0.28\textwidth}p{0.64\textwidth}}
+\caption{Identificadores y campos de selección}\label{tab:anexo-identificadores}\\
+\toprule Campo & Definición y uso \\
+\midrule\endfirsthead
+\toprule Campo & Definición y uso (continuación) \\
+\midrule\endhead
+\bottomrule\endfoot
+\texttt{cunicah}, \texttt{np}, \texttt{id} & Folio, número de persona e identificador longitudinal construido. Las claves históricas \texttt{codent01} y \texttt{codent03} se utilizan donde corresponde en los enlaces documentados; no se sustituyen por \texttt{np} sin puente. \\
+\texttt{ronda} & Códigos 1, 2, 3, 4, 5 y 6 para 2001, 2003, 2012, 2015, 2018 y 2021, respectivamente. \\
+\texttt{ano} & Año nominal de la ronda en los auxiliares analíticos. \\
+\path{a_o_ent}, \path{mes_ent} & Año y mes de entrevista efectiva; intervienen en la asignación temporal de precios. El año efectivo puede diferir del nominal. \\
+\texttt{tipent} & 1: directa de seguimiento; 2: directa de nueva muestra; 3: sustituto de seguimiento; 4: sustituto de nueva muestra; 5: entrevista sobre fallecido. \\
+\texttt{fallecido} & 0: no; 1: sí, según el registro del estudio. Su concordancia con la modalidad no establece estado vital de quienes no tienen entrevista. \\
+\texttt{edad} & Edad en años cumplidos por visita. Se utiliza 60+ en cortes y 60+ al origen en las cohortes longitudinales. \\
+\texttt{vivo}, \texttt{directa} & Derivados del código \texttt{tipent}: modalidades 1--4 y 1--2, respectivamente. Describen registros observados. \\
+\path{universo_60} & Registro de persona viva con \texttt{edad} mayor o igual a 60. El principal añade entrevista directa. \\
+\path{vital_discordante} & Señala un registro posterior a una entrevista sobre fallecido del mismo identificador. Conserva el original y lo separa del seguimiento principal; no prueba una muerte real ni un cobro posterior a ella. \\
+\end{longtable}
+\endgroup
+
+\section{Recepción propia, contexto del cónyuge y titularidad}
+
+La recepción $K$ corresponde a \path{pension_propia_k}, la recepción
+del cónyuge, a \path{pension_conyuge_k}. La función
+\texttt{receipt} de \path{src/tesis_enasem/pension_ownership.py} asigna
+afirmativa cuando alguna de las cuatro contingencias contiene el código
+1. Asigna negativa solamente cuando las cuatro contienen el código 2.
+Los códigos 8 y 9 de esas preguntas, así como la información insuficiente,
+permanecen desconocidos. Esta regla no se extrapola a todos los campos del
+cuestionario.
+
+Las contingencias se conservan como cuatro tipos; la segunda corresponde a
+viudez. La persona que cobra se identifica mediante la rama beneficiaria,
+sin confundirla con quien generó el derecho. La titularidad se mantiene
+separada de la respuesta de recepción. En los auxiliares,
+\path{titularidad_rama} vale 1 para la rama del informante económico y
+2 para la rama de la pareja; ninguno de esos valores implica por sí solo
+que exista una prestación. \path{titularidad_estado} conserva el motivo
+de confirmación o indeterminación. En 2018 y 2021 se cotejan los punteros
+personales \path{k45d_18}/\path{k45d_21} y
+\path{k52a_1_18}/\path{k52a_1_21}, junto con el filtro de
+pareja correspondiente. Para 2001 se conserva la orientación del proveedor
+sin una comprobación independiente del control J1.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{p{0.11\textwidth}p{0.31\textwidth}p{0.50\textwidth}}
+\caption{Preguntas originales de recepción pensionaria por rama}\label{tab:anexo-preguntas-k}\\
+\toprule Ronda & Rama del informante & Rama de la pareja \\
+\midrule\endfirsthead
+\toprule Ronda & Rama del informante & Rama de la pareja (continuación) \\
+\midrule\endhead
+\bottomrule\endfoot
+2001 & \texttt{k55a}--\texttt{k55d} & \texttt{k61a}--\texttt{k61d} \\
+2003 & \texttt{k58a}--\texttt{k58d} & \texttt{k64c}--\texttt{k64f} \\
+2012 & \path{k58a_12}--\path{k58d_12} & \path{k64c_12}--\path{k64f_12} \\
+2015 & \path{k58a_15}--\path{k58d_15} & \path{k64c_15}--\path{k64f_15} \\
+2018 & \path{k58a_18}--\path{k58d_18} & \path{k64c_18}--\path{k64f_18} \\
+2021 & \path{k58a_21}--\path{k58d_21} & \path{k64c_21}--\path{k64f_21} \\
+\end{longtable}
+\endgroup
+
+La expresión rama del informante identifica la posición en el instrumento,
+no necesariamente a la persona de la fila. Los contratos asignan la rama
+correcta antes de construir recepción propia. El auxiliar
+\path{hogar_fuente} localiza una fila económica de origen; no es un
+identificador público ni una clave longitudinal universal de hogar.
+\path{pension_hogar_k} constituye contexto económico de la fuente
+enlazada y no atribuye el recurso a todos sus residentes.
+
+La vía $A$ corresponde a \path{apoyo_propio}. El archivo
+\path{diccionarios/armonizacion_pensiones.json} conserva, por ronda, las
+preguntas de recepción, los espacios de monto, los programas y sus códigos
+especiales. El concepto incluye donativos públicos en dinero o especie;
+no equivale a una pensión no contributiva homogénea.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{p{0.10\textwidth}p{0.26\textwidth}p{0.27\textwidth}p{0.28\textwidth}}
+\caption{Recepción y montos originales de apoyos públicos}\label{tab:anexo-preguntas-a}\\
+\toprule Ronda & Recepción por rama & Monto del informante & Monto de la pareja \\
+\midrule\endfirsthead
+\toprule Ronda & Recepción por rama & Monto del informante & Monto de la pareja \\
+\midrule\endhead
+\bottomrule\endfoot
+2001 & \texttt{k76a}; \texttt{k79a} & \path{k77_1} & \path{k80_1} \\
+2003 & \texttt{k79a}; \texttt{k82c} & \texttt{k80a} & \texttt{k83c} \\
+2012 & \path{k79a_12}, \path{k82c_12} & \path{k80_1_12} & \path{k83_1_12} \\
+2015 & \path{k79a_15}, \path{k82c_15} & \path{k80_1_15} & \path{k83_1_15} \\
+2018 & \path{k79a_18}, \path{k82c_18} & \path{k80_1_1_18}, \path{k80_1_2_18} & \path{k83_1_1_18}, \path{k83_1_2_18} \\
+2021 & \path{k79a_21}, \path{k82c_21} & \path{k80_1_1_21}, \path{k80_1_2_21} & \path{k83_1_1_21}, \path{k83_1_2_21} \\
+\end{longtable}
+\endgroup
+
+En 2018 las opciones de institución de apoyo son 1: PROAGRO Productivo;
+2: PROSPERA; 3: INAPAM; 4: otra institución. En 2021 son 1: Producción
+para el Bienestar; 2: Becas para el Bienestar Benito Juárez; 3: INAPAM;
+4: otra institución; 5: Programa para el Bienestar de las Personas Adultas
+Mayores. La opción 5, en los campos
+\path{k79a_1_1_21}/\path{k79a_1_2_21} o en la rama
+correspondiente de \texttt{k82c}, fundamenta
+\path{apoyo_vejez_propio_2021} y el auxiliar del cónyuge
+\path{apoyo_vejez_conyuge_2021}. $A5$ es una selección de eventos de
+$A$ en 2021, no una tercera fuente que deba sumarse nuevamente
+\citep{inegi2021k}.
+
+La unión \path{union_ka} utiliza lógica trivalente. Es afirmativa si
+$K$ o $A$ es afirmativa; negativa si ambas son negativas; y desconocida en
+los demás casos. Una afirmativa basta para identificar alguna vía aunque
+la otra permanezca desconocida. En cambio, describir la combinación exacta
+solo $K$, solo $A$, ambas o ninguna requiere conocer las dos respuestas.
+La pensión del cónyuge no forma parte de esta unión propia.
+
+\section{Montos, instituciones y actualización de precios}
+
+Los registros de eventos conservan \texttt{rama}, \texttt{tipo},
+\texttt{slot}, \path{variable_recepcion}, \path{variable_monto},
+\path{monto_codigo_original}, \path{monto_mensual_observado},
+\path{instituciones_originales}, \texttt{version} y
+\path{beneficiario_id}. En $K$ se conserva además la bandera
+\path{imputacion_usada}. Los análisis de esta tesis seleccionan eventos
+originales y no añaden versiones imputadas o construidas como si fueran
+pagos adicionales. La clave lógica de cada evento incluye año, fila
+económica de origen, fuente, versión, rama y espacio; en $K$ incluye
+también contingencia. Un enlace a varias filas personales no multiplica
+el recurso.
+
+Los montos de $K$ aparecen, por ejemplo, como \path{k58_1} a
+\path{k58_4} en la rama del informante de 2001; como
+\texttt{k61a} a \texttt{k61d} en 2003; y con la pauta
+\path{k61_j_12} para la contingencia $j$ en 2012. En 2015 la pauta
+añade un espacio $s$, \path{k61_j_s_15}, con hasta tres espacios.
+En 2018 y 2021 se conservan hasta dos. La rama de la pareja utiliza las
+preguntas correspondientes de cada instrumento. Estas diferencias de
+captura son parte de la comparabilidad, aun cuando la unidad declarada
+sea un mes normal.
+
+En 2012 y 2015 las instituciones se registran mediante selección múltiple
+por contingencia: no existe necesariamente una correspondencia unívoca
+entre institución y espacio monetario. Los códigos 1 y 2 identifican IMSS
+e ISSSTE, el código 08 permite programas públicos agrupados en esas rondas.
+Los indicadores de evidencia institucional no identifican un régimen
+contributivo, años de cotización o la identidad administrativa del pago.
+Las sensibilidades que apartan 08 cambian la medición y la composición de
+los grupos, y se mantienen separadas del resultado principal.
+
+La captura parcial utiliza los nombres
+\path{monto_k_propio_mensual_observado_parcial} y
+\path{monto_a_propio_mensual_observado_parcial}. Suma importes
+válidos de los eventos captados cuando existe alguno, aunque otro evento
+carezca de monto. Para los contrastes longitudinales, la función
+\path{event_measures} calcula \path{N_eventos},
+\path{N_montos}, \path{todos_capturados} y
+\path{monto_completo}; tras añadir el sufijo de vía se obtienen, entre
+otros, \path{monto_completo_K} y \path{monto_completo_A}.
+Estos últimos existen como derivados analíticos en memoria. Solo tienen
+valor cuando todos los eventos captados de la vía tienen importe válido y
+la recepción propia es afirmativa. El término completo se refiere a la
+captura disponible, no a todos los ingresos o beneficios de la persona.
+
+Los códigos monetarios 888888 y 999999 se excluyen en las preguntas
+correspondientes de 2001 y 2003; desde 2012 se utilizan 8888888 y 9999999.
+La discrepancia entre seis dígitos impresos en el cuestionario 2015 y
+siete en las etiquetas originales auditadas se conserva documentalmente.
+No se usa una regla universal basada en la presencia de ochos o nueves.
+Los ceros válidos permanecen en su concepto; un cero de $A$ puede estar
+relacionado con especie sin valoración y no demuestra ingreso efectivo
+nulo.
+
+La variable analítica \texttt{factor} actualiza el monto mediante el INPC
+de referencia de septiembre de 2026. \path{factor_12m} y
+\path{factor_ano_entrevista} conservan las alternativas de doce meses
+previos y año efectivo. \path{localidad_lpi} distingue urbana, rural o
+indeterminada con el corte compatible de 2,500 habitantes; no lo sustituye
+por \texttt{urbano}, cuyo corte es de 100 mil. La razón respecto de LPI
+mantiene unidad mensual y fecha de valoración compatible. No constituye
+una clasificación de pobreza a partir de una prestación parcial.
+
+\section{Perfiles socioeconómicos y estados longitudinales}
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{p{0.28\textwidth}p{0.64\textwidth}}
+\caption{Características y agrupaciones utilizadas}\label{tab:anexo-perfiles}\\
+\toprule Campo & Codificación e interpretación \\
+\midrule\endfirsthead
+\toprule Campo & Codificación e interpretación (continuación) \\
+\midrule\endhead
+\bottomrule\endfoot
+\texttt{sexo} & 1: hombre; 2: mujer, conforme al registro del proveedor. \\
+\texttt{educacion} & Años de escolaridad al momento de la primera entrevista; no trayectoria educativa actualizada en cada visita. Las agrupaciones descriptivas distinguen 0, 1--5, 6, 7--9 y 10 o más años. \\
+\texttt{urbano} & 0: localidad de menos de 100 mil habitantes; 1: 100 mil o más. La primera categoría no equivale a ruralidad según LPI. \\
+\texttt{ocupacion} & 1: trabaja; 2: busca trabajo; 3: labores del hogar; 4: retirado, incapacitado o no trabaja. La categoría 4 no identifica por sí sola a pensionados. \\
+\path{est_conyugal} & 1: casado o unión; 2: separado o divorciado; 3: viudo; 4: nunca casado ni unido. No confirma pareja residente ni acceso a su ingreso. \\
+\path{imp_neto} & Patrimonio neto imputado del entrevistado y su cónyuge, cuando procede; stock potencialmente compartido. Se conserva en unidades almacenadas, sin inferir crecimiento real a partir de sus niveles entre rondas. \\
+\path{patrimonio_grupo} & Q1--Q4 de \path{imp_neto} dentro de cada ronda entre directas 60+ con valor disponible; los cortes se aplican a la característica basal del par. Desconocido permanece separado. \\
+\path{edad_06} & Agrupación 60--64, 65--69 y 70+. Las sensibilidades de soporte que emplean 60--69/70+ no sustituyen silenciosamente esta definición. \\
+\end{longtable}
+\endgroup
+
+Los sufijos \path{_a} y \path{_b} de los pares analíticos identifican
+origen y destino. $T$ reúne a quienes pasan de No a Sí en la vía analizada
+con negativa explícita de la otra vía al origen; $C$ reúne incorporaciones
+con la otra vía afirmativa al origen; y $R$ corresponde a Sí--Sí de la
+vía. Si la otra vía basal es desconocida, la incorporación permanece en
+una categoría separada. En el código, estos estados se denominan
+\emph{Incorporación desde ambas negativas}, \emph{Incorporación con otra
+vía basal}, \emph{Incorporación con otra vía ND} y \emph{Continuidad de la
+vía}. $P$ no significa primera alta histórica y $C$ no demuestra
+coexistencia al destino. La transición conjunta de la unión se interpreta
+solo en 2012--2015.
+
+\section{Faltantes y lectura de la trazabilidad}
+
+ND indica que el estado analítico no se resuelve con la información
+admitida. No es el código de una respuesta original ni se sustituye por
+cero. La integración preserva los códigos Stata en un campo auxiliar:
+0 significa valor almacenado; 1, punto ordinario; 2--27 representan
+\texttt{.a}--\texttt{.z}; 28 es NaN del lector y 29, cadena vacía
+conservada. Esta codificación transporta el código original, cuyo sentido
+se consulta por variable en el libro de códigos. Las diferencias entre
+no respuesta, salto, modalidad, instrumento y fallecimiento no se deducen
+de una única categoría genérica de falta de dato.
+
+La trazabilidad se establece enlazando cada definición con su contrato,
+cada columna con su fuente y cada cuadro con su agregado. Las referencias
+temporales de precio y las reglas de selección se documentan por separado
+de la recepción. Los registros individuales y de eventos permanecen fuera
+de los anexos de difusión. El anexo de reproducción identifica las rutas
+del código y distingue los componentes disponibles de los insumos privados
+que una reconstrucción integral necesita.

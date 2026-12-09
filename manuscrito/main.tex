@@ -1,7 +1,54 @@
-% FASE_B: revisión científica integrada; PDF y validación final pendientes.
-% Plantilla de trabajo: confirmar normas vigentes de tesis UDLAP antes de fijarla.
 \documentclass[12pt,letterpaper,oneside]{report}
-\input{configuracion}
+
+% Compilar con pdfLaTeX.
+% ================================================================
+% IDIOMA Y TIPOGRAFÍA
+% ================================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,provide=*]{babel}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{seqsplit}
+
+% ================================================================
+% PÁGINA, MATEMÁTICAS, FIGURAS Y CUADROS
+% ================================================================
+\usepackage[
+  left=3cm,
+  right=2.5cm,
+  top=2.5cm,
+  bottom=2.5cm
+]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{pdflscape,placeins,caption}
+\usepackage{etoolbox,needspace}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage{setspace}
+\usepackage{xurl}
+
+% Un solo sistema de citas autor-año: \citet y \citep.
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{imagenes/}{figuras/}}
+\newcommand{\dato}[1]{\csname tesisdato:#1\endcsname}
+\newcommand{\variable}[1]{\nolinkurl{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}
+\newcommand{\notacuadro}[1]{\par\medskip\noindent\parbox{\linewidth}{\footnotesize\textit{Nota:} #1}}
+\newcommand{\fuentecuadro}[1]{\par\smallskip\noindent{\footnotesize\textit{Fuente:} #1}}
+\addto\captionsspanish{\renewcommand{\tablename}{Cuadro}\renewcommand{\listtablename}{Índice de cuadros}\renewcommand{\listfigurename}{Índice de figuras}}
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[table]{position=top,justification=centering,singlelinecheck=false,labelsep=colon}
+\AtBeginEnvironment{longtable}{\singlespacing}
+\AtBeginEnvironment{tabular}{\singlespacing}
+\setlength{\emergencystretch}{2em}
+\setlength{\heavyrulewidth}{0.6pt}
+\setlength{\lightrulewidth}{0.4pt}
 \input{tablas/cp1_cifras}
 \input{tablas/eda_simple_cifras}
 \input{tablas/eda_k2021_cifras}
@@ -10,89 +57,154 @@
 \input{tablas/proteccion_cifras}
 \input{tablas/catalogo_cifras}
 \input{tablas/tesis_cifras}
+\pagestyle{plain}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\renewcommand{\bibname}{Bibliografía}
+
+% ================================================================
+% DATOS GENERALES
+% ================================================================
+\newcommand{\titulotesis}{%
+  Pensiones y apoyos económicos en la vejez en México:
+  recepción, incorporación y poder adquisitivo en ENASEM, 2001--2021%
+}
+\newcommand{\nombreautora}{Andrea Hernández Huerta}
+\newcommand{\identificador}{175523}
+\newcommand{\director}{Dr. Rubén Blancas Rivera}
+\newcommand{\presidente}{Dr. Miguel Ángel Reyes Cortés}
+\newcommand{\secretario}{Dr. Marco Antonio Pérez de la Rosa}
+
+\hypersetup{
+  pdftitle={\titulotesis},
+  pdfauthor={\nombreautora},
+  pdfsubject={Tesis del Programa de Honores en Actuaría}
+}
+
+\newcommand{\firma}[2]{%
+  \begin{center}
+    \textbf{#1}\par
+    \vspace{1.2cm}
+    \rule{8cm}{0.4pt}\par
+    \vspace{0.2cm}
+    #2
+  \end{center}
+}
 
 \begin{document}
+
+% ================================================================
+% PORTADA
+% ================================================================
+\pagenumbering{gobble}
 \hypersetup{pageanchor=false}
+
 \begin{titlepage}
-  \centering
-  {\Large Universidad de las Américas Puebla\par}
-  \vspace{1.8cm}
-  {\LARGE\bfseries ¿Más cobertura significa menos desprotección?\par
-  Incorporación, complementariedad y desigualdades\par
-  en las prestaciones económicas de los adultos mayores\par
-  en México: ENASEM 2001--2021\par}
-  \vspace{1.4cm}
-  {\large Borrador de tesis de licenciatura\par}
-  \medskip
-  {\large Ciencia de Datos y Actuaría\par}
-  \vspace{1cm}
-  {\large Andrea Hernández Huerta\par}
-  \medskip
-  Nombre completo, denominación oficial del programa, dirección y jurado por confirmar.
-  \vfill
-  \textbf{Documento de trabajo para revisión académica}\par
-  Octubre de 2026\par
-  \medskip
-  \small Redacción formal con enfoque en primera vía propia observada,
-  complementariedad y heterogeneidad monetaria. Verificar portada,
-  título y normas institucionales antes de la entrega.
+\centering
+\singlespacing
+
+{\large\bfseries UNIVERSIDAD DE LAS AMÉRICAS PUEBLA\par}
+\vspace{0.9cm}
+{\large Escuela de Ciencias\par}
+\vspace{0.3cm}
+{\large Departamento de Actuaría, Física y Matemáticas\par}
+\vspace{0.8cm}
+
+% Mantener el logotipo en esta ruta dentro de Overleaf.
+\IfFileExists{imagenes/Logo.jpg}{%
+  \includegraphics[
+    width=0.65\textwidth,
+    height=3cm,
+    keepaspectratio
+  ]{imagenes/Logo.jpg}%
+}{%
+  \fbox{\parbox[c][2.5cm][c]{0.65\textwidth}{%
+    \centering Logotipo institucional\\[0.2cm]
+    \texttt{imagenes/Logo.jpg}%
+  }}%
+}
+
+\vspace{1cm}
+{\Large\bfseries \titulotesis\par}
+\vspace{1cm}
+
+{\normalsize
+Tesis para completar los requisitos del Programa de Honores\\
+que presenta la estudiante\par}
+\vspace{0.6cm}
+{\large\bfseries \nombreautora\par}
+\vspace{0.3cm}
+{\large ID: \identificador\par}
+\vspace{0.7cm}
+{\normalsize Director de tesis\par}
+\vspace{0.2cm}
+{\large \director\par}
+
+\vfill
+\noindent San Andrés Cholula, Puebla.\hfill Otoño de 2026
 \end{titlepage}
 
+% ================================================================
+% HOJA DE APROBACIÓN
+% ================================================================
+\begin{titlepage}
+\centering
+\singlespacing
+
+{\Large\bfseries Hoja de aprobación\par}
+\vspace{1cm}
+{\large\bfseries \titulotesis\par}
+\vspace{0.8cm}
+
+Tesis que presenta \textbf{\nombreautora}, ID \identificador,\\
+para completar los requisitos del Programa de Honores.
+\par\vspace{1cm}
+
+% El director y el presidente son la misma persona.
+\firma{Director de tesis}{\director}
+\vspace{0.7cm}
+\firma{Presidente del jurado}{\presidente}
+\vspace{0.7cm}
+\firma{Secretario}{\secretario}
+
+\vfill
+San Andrés Cholula, Puebla.\\[0.2cm]
+Otoño de 2026
+\end{titlepage}
+
+% ================================================================
+
+
+% PRELIMINARES
+\clearpage
 \pagenumbering{roman}
 \hypersetup{pageanchor=true}
-\chapter*{Resumen}
-\addcontentsline{toc}{chapter}{Resumen}
-
-Esta investigación estudia en qué medida la incorporación a las vías
-propias K y A observadas en ENASEM amplía la recepción identificada entre
-personas mayores que negaban ambas al inicio, y cómo difieren los montos
-posteriores según su situación socioeconómica y recepción previa. Se utilizan
-las seis rondas de 2001--2021 y transiciones únicamente en las ventanas de
-comparabilidad condicionada documentadas. K no identifica exclusivamente
-pensiones contributivas y A incluye apoyos públicos en dinero o especie.
-
-En 2012--2015, única ventana conjunta admitida, se incorporan a alguna vía
-2\,188 de 3\,846 personas reobservadas clasificables con ambas negativas
-basales: 56{,}9\% (IC95\% por folio: 55{,}28--58{,}50\%). La cohorte basal
-es de 4\,592; el resultado es condicional al seguimiento. La sensibilidad que
-trata como no comparables las declaraciones K asociadas al código institucional
-08 o a institución no resuelta mantiene 1\,643 incorporaciones identificadas
-y añade 545 desconocidos sobre el mismo denominador observado. No demuestra
-que las recepciones originales fueran falsas ni identifica programas.
-
-Tener otra vía al inicio no acredita una prestación adicional: de 376
-incorporados K con A basal, 130 mantienen A y 244 la niegan al destino.
-Las medianas posteriores P menos C son positivas en las ventanas K recientes,
-pero la magnitud K 2012--2015 y su heterogeneidad por patrimonio dependen de
-la definición institucional. En A predominan coincidencias de medianas,
-sin demostrar equivalencia económica. El gradiente de incorporación por
-menor patrimonio es localizado y sensible a composición y soporte; no
-establece focalización universal por necesidad.
-
-Los hallazgos describen recepción y recursos captados en la muestra, sin
-inferencia nacional, primeras altas administrativas, aumento identificado
-del ingreso total ni efectos causales. La respuesta es parcial: existe
-ampliación de recepción propia observada, pero no se identifica una reducción
-equivalente de desprotección económica integral.
-
-\noindent\textbf{Palabras clave:} ENASEM; pensiones; incorporación;
-complementariedad; protección económica; análisis longitudinal.
-
+\input{resumen}
 \clearpage
 \begingroup\singlespacing\tableofcontents\endgroup
-\listoftables
-\listoffigures
+\clearpage
+\begingroup\singlespacing\listoftables\endgroup
+\clearpage
+\begingroup\singlespacing\listoffigures\endgroup
 \clearpage
 \pagenumbering{arabic}
+\doublespacing
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \input{capitulos/01_introduccion}
-\input{capitulos/02_marco_teorico_antecedentes}
-\input{capitulos/03_datos_metodologia}
-\input{capitulos/04_analisis_exploratorio_resultados}
-\input{capitulos/05_discusion_conclusiones}
-
-\bibliographystyle{plainnat}
-\bibliography{../investigacion/referencias}
+\input{capitulos/02_justificacion}
+\input{capitulos/03_objetivos}
+\input{capitulos/04_marco_teorico}
+\input{capitulos/05_metodologia}
+\input{capitulos/06_resultados}
+\input{capitulos/07_conclusiones}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliografía}
+\input{bibliografia_apa7}
 \appendix
-\input{capitulos/06_tablas_complementarias_cp1}
-\input{capitulos/07_estado_redaccion_pendientes_revision}
+\input{anexos/01_diccionario_trazabilidad}
+\input{anexos/02_cuadros_diagnosticos}
+\input{anexos/03_reproduccion}
 \end{document}

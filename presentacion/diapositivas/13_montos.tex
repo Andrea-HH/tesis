@@ -1,0 +1,28 @@
+\tcbset{tarjeta/.style={enhanced,colback=white,colframe=#1!25,boxrule=0.5pt,arc=2.5mm,
+  borderline north={2.5pt}{0pt}{#1},left=2.6mm,right=2.4mm,top=2mm,bottom=2mm,
+  fontupper=\footnotesize\raggedright}}
+\begin{frame}[fragile]{Montos, precios y ponderación}
+\vspace{0.1cm}
+\begin{tcbraster}[raster columns=3,raster equal height,raster column skip=3mm]
+\begin{tcolorbox}[tarjeta=coral]
+{\bfseries\color{coral}\small Montos mensuales}\par\vspace{0.15cm}
+Suma parcial $P$: cortes por ronda.\par\vspace{0.12cm}
+Suma íntegra $F$: contrastes longitudinales, con todos los eventos de importe válido.\par\vspace{0.12cm}
+Un faltante nunca se completa con cero.
+\end{tcolorbox}
+\begin{tcolorbox}[tarjeta=teal]
+{\bfseries\color{teal}\small Precios constantes}\par\vspace{0.05cm}
+\[ M^{\,\text{real}}_{it} = M_{it}\cdot\frac{\text{INPC}_{\,\text{sep 2026}}}{\overline{\text{INPC}}_{\,t-1}} \]
+{\fontsize{7.5}{9.5}\selectfont\color{ink!80}$M_{it}$: monto declarado en la entrevista $t$.\par}\vspace{0.08cm}
+{\fontsize{7.5}{9.5}\selectfont\color{ink!80}$\overline{\text{INPC}}_{\,t-1}$: promedio del año previo a la entrevista.\par}\vspace{0.08cm}
+{\fontsize{7.5}{9.5}\selectfont\color{ink!80}$M^{\,\text{real}}_{it}$: monto en pesos de sep 2026.\par}
+\end{tcolorbox}
+\begin{tcolorbox}[tarjeta=sun]
+{\bfseries\color{sun!75!black}\small Ponderación}\par\vspace{0.15cm}
+La tesis no asigna pesos de expansión de ENASEM ni incorpora un diseño muestral complejo validado.\par\vspace{0.12cm}
+Las cifras describen las poblaciones analíticas observadas, no son totales nacionales.
+\end{tcolorbox}
+\end{tcbraster}
+\vspace{0.2cm}
+\begin{pill}[lilac]\footnotesize La actualización por INPC no es descuento financiero ni valor presente actuarial, no incorpora supervivencia ni condiciones de pago.\end{pill}
+\end{frame}

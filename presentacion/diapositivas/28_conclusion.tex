@@ -1,0 +1,20 @@
+\newcommand{\hipcon}[4]{% #1 color, #2 título, #3 veredicto, #4 texto
+  \begin{tcolorbox}[enhanced,colback=white,colframe=#1!25,boxrule=0.5pt,arc=2.5mm,
+    borderline north={2.5pt}{0pt}{#1},left=2.4mm,right=2.2mm,top=1.8mm,bottom=1.8mm,fontupper=\raggedright]
+  {\bfseries\color{#1}\small #2}\par\vspace{0.6mm}
+  \tikz[baseline=-0.6ex]\node[rounded corners=1.2mm,fill=#1,text=white,font=\scriptsize\bfseries,inner sep=2.5pt]{#3};\par\vspace{1.2mm}
+  {\footnotesize\color{ink}#4}
+  \end{tcolorbox}}
+
+\begin{frame}[fragile]{Conclusiones}
+\begin{tcolorbox}[colback=teal,colframe=teal,boxrule=0pt,arc=3mm,left=3mm,right=3mm,top=2mm,bottom=2mm,coltext=white,fontupper=\raggedright]
+{\scriptsize\bfseries\color{white!80!teal}PREGUNTA PRINCIPAL}\par\vspace{0.8mm}
+{\small La recepción previa y el nivel socioeconómico sí se relacionan con quién se incorpora y cuánto recibe, pero de forma distinta según la vía, la ventana y la situación inicial. Ampliar la recepción no garantiza más recursos, ambas cosas deben evaluarse juntas.}
+\end{tcolorbox}
+\vspace{0.1cm}
+\begin{tcbraster}[raster columns=3,raster equal height,raster column skip=3mm]
+\hipcon{coral}{Hipótesis I}{Respaldo solo en pensiones}{Los nuevos reciben menos que los continuos en pensiones 2012--15, la magnitud depende de qué pensiones se incluyan. En apoyos no hay evidencia.}
+\hipcon{teal}{Hipótesis II}{Respaldo solo en pensiones}{En pensiones, quien entra sin nada recibe más que quien ya tenía otra vía. En apoyos no hay diferencia clara.}
+\hipcon{sun}{Hipótesis III}{Respaldo parcial}{En apoyos 2003--12 el cuartil de menor patrimonio se incorpora más. En otras ventanas la diferencia no es estable.}
+\end{tcbraster}
+\end{frame}

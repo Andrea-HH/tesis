@@ -1,0 +1,33 @@
+\setbeamercolor{normal text}{fg=ink,bg=cream}
+\setbeamercolor{background canvas}{bg=cream}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=1.1cm,text margin right=1.1cm}
+\setbeamertemplate{itemize item}{\color{coral}\large$\bullet$}
+\setbeamertemplate{itemize subitem}{\color{teal}$\bullet$}
+\addtobeamertemplate{itemize body begin}{\setlength{\itemsep}{2pt}}{}
+% Lista compacta (usada en 23_incertidumbre.tex)
+\newenvironment{compactlist}[1][coral]
+  {\setbeamertemplate{itemize item}{\color{#1}\scriptsize\raisebox{0.15ex}{$\bullet$}}%
+   \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}}
+  {\end{itemize}}
+\setbeamertemplate{frametitle}{%
+  \vspace{0.1cm}%
+  \tikz[baseline=-0.6ex]{\fill[coral](0,0)circle(0.13);\fill[sun](0.2,0)circle(0.09);\fill[teal](0.36,0)circle(0.06);}%
+  \;{\Large\bfseries\color{ink}\insertframetitle}\par\vspace{0.05cm}}
+\setbeamertemplate{footline}{%
+  \hspace{1.1cm}{\tiny\color{ink!55}Andrea Hernández Huerta · UDLAP · Tesis de Honores en Actuaría}\hfill
+  \tikz[baseline=-0.6ex]\node[circle,fill=teal,text=white,inner sep=2pt,font=\tiny\bfseries]{\insertframenumber};\hspace{1.1cm}\vspace{0.3cm}}
+
+% ---- componentes visuales ----
+\newcommand{\hl}[1]{\textcolor{coral}{\bfseries #1}}
+\newcommand{\mn}{$-$}
+\newtcolorbox{card}[1][coral]{enhanced,colback=white,colframe=#1!25,boxrule=0.5pt,arc=2.5mm,
+  borderline west={3.2pt}{0pt}{#1},left=2.6mm,right=2mm,top=1.4mm,bottom=1.4mm,fontupper=\footnotesize\raggedright}
+\newtcolorbox{pill}[1][teal]{colback=#1!15,colframe=#1!15,boxrule=0pt,arc=3mm,left=2mm,right=2mm,top=1mm,bottom=1mm,fontupper=\footnotesize\raggedright}
+\newtcolorbox{banner}[1][coral]{colback=#1,colframe=#1,boxrule=0pt,arc=3mm,left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,coltext=white,fontupper=\small}
+\newcommand{\stat}[3][coral]{\begin{tcolorbox}[colback=#1!14,colframe=#1!14,boxrule=0pt,arc=3mm,halign=flush center,left=1mm,right=1mm,top=0.8mm,bottom=0.7mm]%
+  {\fontsize{13}{14}\selectfont\bfseries\color{#1}#2}\par{\tiny #3}\end{tcolorbox}}
+\newcommand{\divider}[4]{{\setbeamercolor{background canvas}{bg=#3}\begin{frame}[plain]
+  \vfill\centering{\fontsize{64}{64}\selectfont\bfseries\color{white!35}#1}\par\vspace{0.1cm}
+  {\Huge\bfseries\color{white}#2}\par\vspace{0.3cm}{\large\color{white}#4}\vfill\end{frame}}}
+\newcommand{\src}[1]{\par\vspace{0.1cm}{\tiny\color{ink!60}#1}}

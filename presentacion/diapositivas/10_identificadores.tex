@@ -1,0 +1,25 @@
+\begin{frame}[fragile]{Identificadores y filtros de selección}
+
+\begin{pill}[lilac]\centering\textbf{Persona:} \texttt{id} = \texttt{cunicah:np} \quad·\quad \textbf{Observación:} \texttt{id} + \texttt{ronda} (unicidad comprobada)\end{pill}
+\vspace{0.3cm}
+
+{\centering
+\begin{tikzpicture}[node distance=0.25cm,
+ box/.style={draw=none,rounded corners=3mm,minimum height=1.9cm,text width=2.75cm,align=center,font=\footnotesize,inner sep=3pt,text=white},
+ arr/.style={-{Stealth[length=2.5mm]},line width=1.4pt,ink!50}]
+\node[box,fill=coral] (a) {\textbf{Persona viva}\\ en cada corte};
+\node[box,fill=sun!90!black,right=0.45cm of a] (b) {\textbf{60+ años}\\ al inicio de la ventana};
+\node[box,fill=teal,right=0.45cm of b] (c) {\textbf{Entrevista directa}\\ \texttt{tipent} = 1 o 2};
+\node[box,fill=lilac,right=0.45cm of c] (d) {\textbf{Par $(a,b)$}\\ directa en ambas, recepción conocida, sin conflicto vital};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\end{tikzpicture}\par}
+
+
+\vspace{0.3cm}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{card}[coral]Los registros de persona viva posteriores a una entrevista sobre su fallecimiento se separan.\end{card}
+\column{0.22\textwidth}\stat[coral]{964}{personas con seis directas 60+}
+\column{0.22\textwidth}\stat[teal]{18\,158}{personas directas 60+}
+\end{columns}
+\end{frame}

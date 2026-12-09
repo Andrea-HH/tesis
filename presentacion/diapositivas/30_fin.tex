@@ -1,0 +1,21 @@
+\newcommand{\cierre}[4]{% #1 color, #2 cifra, #3 etiqueta, #4 detalle
+  \begin{tcolorbox}[enhanced,nobeforeafter,box align=top,width=0.27\paperwidth,colback=white,colframe=#1!25,boxrule=0.5pt,arc=3mm,
+    borderline north={3pt}{0pt}{#1},halign=flush center,valign=top,height=2.75cm,top=2.5mm,bottom=2.5mm,left=2mm,right=2mm]
+    {\fontsize{22}{24}\selectfont\bfseries\color{#1}#2}\par\vspace{2pt}
+    {\scriptsize\bfseries\color{ink}#3}\par\vspace{2pt}
+    {\scriptsize\color{ink!75}#4}
+  \end{tcolorbox}}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[coral] ([xshift=-0.4cm,yshift=0.3cm]current page.south west) circle (2.2cm);
+  \fill[sun]   ([xshift=2.6cm,yshift=-0.2cm]current page.south west) circle (0.7cm);
+  \fill[teal]  ([xshift=0.8cm,yshift=0.4cm]current page.north east) circle (2.4cm);
+  \fill[lilac] ([xshift=-0.9cm,yshift=-3.6cm]current page.north east) circle (0.45cm);
+
+  \node[text width=0.6\paperwidth, align=center, inner sep=0pt] at (current page.center) {%
+    {\fontsize{40}{44}\selectfont\bfseries\color{teal}Gracias\par}
+    \vspace{0.2cm}
+    {\large Quedo atenta a sus preguntas\par}
+  };
+\end{tikzpicture}
+\end{frame}

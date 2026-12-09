@@ -21,7 +21,7 @@ normalized = re.sub(r"\s+", " ", all_text).casefold()
 required = [
     "Selección documentada de ventanas longitudinales",
     "Comparabilidad longitudinal de K y A en las cinco ventanas",
-    "Por qué K utiliza ventanas distintas de A",
+    "Estructura de la población de México por edad y sexo",
     "homologación pendiente",
     "Seguro Popular",
     "primera vía",
@@ -29,15 +29,15 @@ required = [
     "2018",
     "2021",
     "Composición de las incorporaciones observadas",
-    "Probabilidad observada de incorporación",
+    "Proporción observada de incorporación",
+    "tasa aproximada por años-persona",
     "Monto posterior por mitad patrimonial",
     "Respuesta a la pregunta central",
     "Correspondencia entre objetivos",
-    "Sensibilidad de la medición y alcance de primera vía",
+    "Alcance de los resultados, seguimiento e incertidumbre",
     "Unión K/A",
     "Diferencia de contrastes",
     "42,72",
-    "49,77",
 ]
 for phrase in required:
     if phrase.casefold() not in normalized:

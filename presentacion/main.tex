@@ -1,0 +1,128 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}{\usepackage[spanish,es-nodecimaldot]{babel}}{}
+\usepackage[scaled=.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.16}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{colortbl}
+\input{back/paleta}
+\input{back/estilo}
+
+
+\title{Pensiones y apoyos económicos en la vejez en México: recepción, incorporación y poder adquisitivo en ENASEM, 2001--2021}
+\author{Andrea Hernández Huerta}
+\date{Otoño de 2026}
+
+
+
+\begin{document}
+
+\input{diapositivas/1_portada}
+\note{Buenas tardes. Agradezco al jurado, al Dr. Miguel Ángel Reyes Cortés y al Dr. Marco Antonio Pérez de la Rosa, y a mi director, el Dr. Rubén Blancas Rivera, su tiempo. Presento mi tesis del Programa de Honores en Actuaría, titulada ``Pensiones y apoyos económicos en la vejez en México: recepción, incorporación y poder adquisitivo en ENASEM, 2001--2021''. Voy a seguir cinco bloques: el problema, los datos y las decisiones metodológicas, la cadena analítica con los resultados, la discusión con sus límites, y las conclusiones.}
+
+\input{diapositivas/2_ruta}
+\note{Esta es la ruta de la presentación. Un aviso de entrada: en esta tesis casi cada cifra viene acompañada de su denominador, su población y su definición, porque ese es precisamente el núcleo del trabajo. Por eso, a lo largo de la exposición voy a precisar siempre sobre qué conjunto de personas se calcula cada número.}
+
+\input{diapositivas/3_separador}
+
+\input{diapositivas/4_contexto}
+\note{Empiezo con el contexto. A la izquierda está la pirámide de población de México con datos de los censos de INEGI: el contorno es el Censo de 1990 y lo relleno es la Encuesta Intercensal 2025 de INEGI, la información más reciente. La base se angostó y la parte de arriba, en café las personas de 60 o más, se ensanchó. A la derecha, el porcentaje de personas de 60 o más, todo con datos de CONAPO: 6.4\% en 1990, 7.4\% en 2000, 8.9\% en 2010 y 11.2\% en 2020, y CONAPO proyecta 15.0\% en 2030, 24.1\% en 2050 y 34.2\% en 2070. La franja amarilla es el periodo que cubre mi análisis con ENASEM, de 2001 a 2021: justo cuando el envejecimiento se acelera.}
+
+\input{diapositivas/4b_problema}
+\note{En ese contexto, la pregunta es con qué recursos viven las personas mayores. El dinero llega por varias vías, con distinto dueño y estabilidad, y en México el sistema pensionario es heterogéneo. El problema es que contar cuántas personas reciben no basta: más receptores pueden convivir con montos bajos; una mediana puede cambiar porque cambian los pagos o porque cambia quién recibe; quien empieza a recibir puede venir de no tener nada o de tener ya otra vía; los pesos de distintos años no se comparan sin ajustar por inflación; y las muertes y ausencias cambian a quién observamos. Mi trabajo relaciona recepción, situación inicial y montos sin perder esas diferencias.}
+
+
+% \input{diapositivas/5_justificacion}
+% \note{La justificación tiene cuatro razones. Primera: la recepción agregada no informa sobre todos los componentes de la protección; por eso conservo porcentajes y cantidades, cada uno con su denominador. Segunda: hay que distinguir la situación previa de quienes se incorporan. Tercera: la titularidad, porque la pensión del cónyuge y la propia son posiciones distintas y el patrimonio puede pertenecer a la pareja. Cuarta: el seguimiento, porque una comparación entre visitas puede observar una transición pero también una salida de la población clasificable. Desde la Actuaría, las directrices de la OIT y la AISS de 2016 incluyen cobertura y adecuación, calidad de datos y comunicación de incertidumbre. Mi aporte es tratar conjuntamente el objeto probabilístico, el tiempo, la valoración económica, el seguimiento, la heterogeneidad y la incertidumbre, sin pretender una valuación financiera del sistema.}
+
+
+\input{diapositivas/6_pregunta}
+\note{La pregunta central es la que ven en pantalla. El objetivo general articula tres dimensiones: quién declara recepción, quién se incorpora a una vía y cuánto recibe posteriormente. Las hipótesis organizan tres contrastes. H1 compara los montos reales posteriores entre nuevos receptores y continuos. H2 compara, entre los incorporados, a quienes negaban ambas vías al inicio, que llamo T, con quienes ya declaraban la otra, que llamo C. H3 compara la proporción de incorporación entre el cuartil patrimonial inferior y el superior, entre quienes negaban ambas vías. Quiero ser explícita: son hipótesis exploratorias, evaluadas por separado para cada vía y ventana, formuladas con información ya examinada; no constituyen un protocolo confirmatorio. Además, un intervalo que incluye cero se lee como evidencia insuficiente, no como equivalencia.}
+
+\input{diapositivas/7_alcance}
+\note{Me detengo en esta diapositiva porque delimita cómo leer todos los resultados. Lo que mi trabajo sí mide son trayectorias muestrales: personas de 60 o más que sobreviven y vuelven a ser entrevistadas entre dos rondas. Es decir, todo está condicionado a la supervivencia entre rondas. Lo que no mide es la incidencia continua en tiempo real, porque no conozco la fecha exacta en que alguien empezó a recibir, ni a toda la población adulta mayor del país, porque trabajo con la muestra sin ponderar. K es la recepción en el bloque pensionario y A el apoyo público adicional, en dinero o especie; A5 solo existe en 2021. Tampoco trato 2001--2021 como una serie homogénea, no sumo K y A, la comparación con la LPI no clasifica pobreza, y no hago valuación actuarial ni inferencia causal.}
+
+\input{diapositivas/8_separador}
+
+\input{diapositivas/9_linea}
+\note{La fuente es ENASEM, mediante ENASEMsimple versión 2. Uso seis rondas: 2001, 2003, 2012, 2015, 2018 y 2021; los intervalos entre ellas son de dos, nueve, tres, tres y tres años, por eso no los trato como una unidad de tiempo uniforme. Bajo cada ronda está el número de entrevistas directas de 60 o más. Quiero precisar la unidad: una persona--ronda es el registro de una persona en una ronda. Por eso los 99,676 registros persona--ronda no son personas distintas; las personas únicas son 27,171. Y tampoco son años-persona: no miden tiempo de exposición.}
+
+
+\input{diapositivas/10_identificadores}
+\note{La identidad personal es exactamente el folio cunicah más el número de persona, y la clave de observación es el identificador con la ronda. Para 2001 y 2003 se requieren tablas puente porque las claves económicas no coinciden con las del maestro. Distingo la ronda del año real de entrevista, que uso para asignar la referencia de precios. El folio cunicah lo uso como agrupamiento de remuestreo, pero no lo interpreto como hogar actual ni como unidad primaria de muestreo. En cuanto a filtros: la población de cada corte son personas vivas, de 60 años o más, con entrevista directa, es decir tipent igual a 1 o 2. Los sustitutos, tipent 3 y 4, solo entran como sensibilidad. Los pares longitudinales exigen 60 o más al inicio, entrevista directa en ambas visitas, recepción conocida en ambas y ausencia de conflicto vital. Exigir seis entrevistas directas de 60 o más dejaría 964 personas frente a 18,158. Los registros de persona viva posteriores a una entrevista sobre su fallecimiento se separan.}
+
+
+\input{diapositivas/11_ka}
+\note{La vía K se construye a partir de cuatro contingencias: jubilación o retiro, viudez, invalidez o accidente de trabajo, y otras pensiones. Hay recepción si al menos una es afirmativa y atribuible a la persona; se clasifica como no receptora solo si las cuatro tienen negativa explícita; en cualquier otro caso queda como no determinado, ND. En viudez, la recepción se atribuye a quien cobra, no a quien generó el derecho. La vía A es el apoyo público adicional en dinero o especie del bloque A, que no equivale a una pensión no contributiva homogénea. La unión es trivalente: afirmativa si alguna lo es, negativa solo si ambas lo son, y ND en los demás casos. En faltantes, la regla es estricta: ND no es negativa ni cero. Conservo los códigos de no sabe y no responde, los saltos y las etiquetas especiales de Stata mediante columnas auxiliares, y excluyo los códigos monetarios 888888 y 999999 en 2001 y 2003, y 8888888 y 9999999 desde 2012. Un cero de A asociado a especie puede reflejar que no hay valoración monetaria, no que no haya recurso.}
+
+\input{diapositivas/12_ventanas}
+\note{Identificar a la misma persona en dos rondas no garantiza que se mida el mismo concepto. Por eso revisé, con los libros de códigos de 2001 y 2003 y los cuestionarios de 2012 a 2021, la pregunta, el beneficiario, el periodo de referencia y la unidad mensual. Para K admito las ventanas 2001--2003, 2012--2015 y 2018--2021; no homologo 2003--2012 ni 2015--2018, porque la captación institucional cambia: 2003 no ofrece la opción de programas públicos, 2012 la incorpora con el código 08, 2015 la conserva y 2018 la omite. Para A admito 2003--2012, 2012--2015 y 2015--2018; 2001--2003 queda fuera del principal por cautela de homologación y 2018--2021 no se homologa porque 2021 añade la opción explícita A5. Subrayo que ``condicionada'' no significa invariancia, y que esa exclusión no es una prohibición de ENASEM ni evidencia de una discontinuidad real. Solo 2012--2015 admite la transición conjunta de K y A, y las comparaciones monetarias longitudinales detalladas se concentran en K 2012--2015 y A 2015--2018.}
+
+\input{diapositivas/13_montos}
+\note{Los montos son mensuales; un faltante nunca se completa con cero. Para comparar pesos de distintas fechas, multiplico cada monto por el cociente entre el INPC de septiembre de 2026 y el promedio del INPC del año previo a la entrevista; esto no es un descuento financiero. Sobre los factores de expansión: ENASEM entrega un factor por ronda, pensado para cada corte transversal. Mi unidad de análisis es un par de rondas de personas que sobreviven y se reentrevistan, y entre rondas se pierden casos por muerte, ausencia y sustitutos; la tesis no construye ni valida un peso para esos pares. La implicación es que mis cifras describen la muestra analítica observada y no son estimaciones nacionales; si la pérdida no es aleatoria, los niveles pueden diferir de los de la población.}
+
+
+\input{diapositivas/23_incertidumbre}
+\note{Antes de los resultados explico cómo calculo la incertidumbre. Los intervalos son percentiles al 95\% por bootstrap, y la unidad que remuestreo es el folio cunicah, es decir, el hogar de origen: en cada réplica entran hogares completos con todos sus integrantes y visitas. Esto es importante porque los cónyuges que viven juntos no son independientes, y remuestrear el hogar respeta esa dependencia. Uso 4,999 réplicas en los contrastes principales, 1,999 en proporciones y 9,999 en la unión. La limitación es que no incorporo las unidades primarias de muestreo ni los estratos del diseño complejo de ENASEM: supongo más unidades independientes de las que realmente hay, así que la varianza tiende a subestimarse y los intervalos salen más estrechos de lo que deberían. Por eso los leo como exploratorios.}
+
+\input{diapositivas/15_perfiles}
+\note{Esta es la pieza central del método. Para una vía y un par de rondas, los nuevos pasan de no recibir a recibir y los continuos reciben en ambas. Entre los nuevos, T no tenía ninguna de las dos vías al inicio, C ya tenía la otra y H no se sabe. Abajo están las fórmulas de la tesis, ecuaciones 5.12 y 5.13. La composición divide cada perfil entre los nuevos. La proporción de incorporación divide a los T entre la cohorte basal sin K ni A que fue reobservada y clasificable. La fracción detectada divide a los T entre toda la cohorte basal sin K ni A. Las tres son proporciones de toda la ventana: el denominador son personas, no tiempo de exposición. Por eso no las llamo tasas; una tasa requeriría años-persona en el denominador.}
+
+\input{diapositivas/14_separador}
+
+\input{diapositivas/16_recepcion}
+\note{La unión de K y A pasa de 33.23\% en 2001 a 67.97\% en 2021. Son cortes separados, no una serie homogénea, porque hay cambios de cuestionario. Y un hallazgo clave: por escolaridad, la recepción es mayor entre quienes no tienen escolaridad, 73.35\%, que entre quienes tienen diez o más años, 66.10\%, pero la mediana real de K es de 4,033.70 contra 16,316.67 pesos. Recibir más no es recibir más dinero.}
+
+\input{diapositivas/17_composicion}
+\note{Esta gráfica ilustra por qué importan los denominadores. El porcentaje de T entre los nuevos, que aparece bajo cada ventana, responde qué parte de los nuevos receptores viene de ambas negativas: en K 2012--2015 es 74.2\%, con 1,090 en T, 376 en C y tres con la otra vía desconocida, de un total de 1,469 nuevos. Las barras con intervalos cambian el denominador: parten de los basales que negaban la vía y fueron reobservados, y calculan cuántos se incorporan, con intervalos de remuestreo por folio. En esa misma ventana, la incorporación entre quienes negaban ambas vías es 28.4\%, con 1,090 de 3,843, y entre quienes ya declaraban la otra es 35.4\%, con 376 de 1,063. O sea, T es mayoría entre los nuevos solo porque su población expuesta es mucho mayor, no porque cada integrante tenga mayor propensión. Del mismo modo, el 96.0\% de K 2001--2003 y el 49.8\% de A 2015--2018 describen conjuntos distintos; compararlos no estima una tendencia anual. En A 2015--2018 los tamaños de T y C son casi iguales, 603 y 606, lo que muestra que una nueva recepción de apoyo no equivale automáticamente a acceso desde la ausencia de ambas vías.
+
+De 298 personas que empezaron a recibir pensión, 96 \% no tenía nada antes.}
+
+
+\input{diapositivas/17b_flujo}
+\note{Las proporciones de la gráfica anterior cubren toda la ventana, y las ventanas no duran lo mismo: 2, 3 y 9 años. La incorporación es un flujo en el tiempo, así que conviene ver cómo cambia la lectura en años-persona. Aproximo los años-persona en riesgo con la población promedio del intervalo multiplicada por la duración nominal. En los apoyos A, las proporciones de 2003--2012 y 2012--2015 casi coinciden, 28.4 y 31.4\%, pero por cada 100 años-persona pasan de 3.7 a 12.4, unas 3.4 veces más. En K, 2012--2015 también destaca: 11.0 contra 4.0 y 5.1. Es una aproximación: supone que la incorporación se reparte de manera uniforme dentro de la ventana, usa intervalos nominales y solo considera a sobrevivientes reentrevistados; por eso complementa, pero no sustituye, a las proporciones del análisis principal.}
+
+\input{diapositivas/18_incorporacion}
+\note{Este es el resultado que resumen el abstract. En la ventana 2012--2015, de 4,592 personas con negativas de K y A al inicio, 3,846 tienen unión conocida y destino elegible. De ellas, 2,188 declaran al menos una vía: 56.89\%, con intervalo por folio de 55.28 a 58.50. Esa proporción es condicional al seguimiento. Quedan fuera del denominador principal 746 personas: 319 fallecimientos registrados, 199 ausencias con estado vital desconocido, 186 entrevistas por sustituto y 42 uniones desconocidas. Sobre toda la cohorte basal la fracción detectada es 47.65\%; no es una estimación corregida, solo dice cuánto de la cohorte aparece con recepción posterior identificada. Si excluyo únicamente los fallecimientos registrados, quedan 4,273 personas y 427 destinos no clasificables, y las cotas de recepción son 51.21 a 61.20\%; este intervalo de identificación no tiene el mismo significado que el intervalo de confianza. El panel de la derecha muestra la alternativa institucional estricta: 49.77\% entre clasificables y 42.72\% sobre los 3,846 originales. Esos tres porcentajes no son tres estimaciones de una misma cantidad: cambian la definición, el denominador, o ambos. Y no identifican un aumento del ingreso total, una primera alta de vida ni una reducción de pobreza.}
+
+\input{diapositivas/20_montos}
+\note{Aquí están los montos, en pesos reales de septiembre de 2026. A la izquierda, T menos C para pensiones K: quien entra sin tener nada recibe más que quien ya tenía otra vía, 85.6 pesos en 2012--2015 y 815.8 en 2018--2021, y ambos intervalos excluyen cero. Quité los apoyos A de esta gráfica porque ahí el intervalo es [0, 0], y eso no es un resultado. En A, T, C y los continuos tienen exactamente la misma mediana, porque muchas personas declaran la misma cuota fija. Con tantos empates, casi todas las remuestras dan diferencia cero y la distribución bootstrap de la mediana se vuelve degenerada. Eso no quiere decir que no haya diferencia: el cuartil superior sí difiere. Simplemente, ahí me quedo sin herramienta inferencial para la mediana y apoyo mis conclusiones en las proporciones y en K. A la derecha, nuevos menos continuos en K 2012--2015: menos 3,286.70 pesos crudo y menos 3,115.52 con composición demográfica común.}
+
+\input{diapositivas/19_patrimonio}
+\note{Para H3 comparo, entre quienes no tenían ninguna vía, cuánto se incorpora el cuartil de menor patrimonio contra el de mayor patrimonio. A la derecha del cero, se incorpora más el de menor patrimonio. En A pasa eso: el cuartil inferior se incorpora entre 4 y 10 puntos más, y en dos de tres ventanas se mantiene al ajustar por sexo, edad y escolaridad. En K no hay un patrón claro; en 2018--2021 incluso se incorpora más el de mayor patrimonio. Los cuartiles son posiciones relativas, no pobreza, y el ajuste es descriptivo, no causal.}
+
+% \input{diapositivas/21_sensibilidad}
+% \note{La medición institucional es parte del resultado central. En 2012 y 2015, K incorpora el código 08 de programas públicos agrupados, que no identifica un único programa federal. La alternativa estricta trata como no comparable una afirmativa de K expuesta al 08, con institución no resuelta o sin evento identificable: pasa a desconocida, nunca a negativa ni a A. El efecto es grande: en K 2012--2015 los nuevos receptores pasan de 1,469 a 539, T de 1,090 a 489 y C de 376 a 49. La diferencia T menos C pasa de 85.6 a 1,027.1 pesos, y la diferencia nuevos menos continuos pasa de menos 3,286.7 a menos 513.5. Sobre los denominadores originales, la incorporación identificada sin 08 es 12.72\% en T y 4.61\% en C, el orden contrario al del principal, 28.36 y 35.37\%. La interacción patrimonial de K 2012--2015 cambia de 992.9 a menos 684.7 con un intervalo amplio que incluye cero, con grupos C de solo 20 y 27 montos válidos; la restricción y el tamaño pequeño pueden contribuir y no puedo separarlos. Insisto: esta alternativa no estima qué pasaría si se retirara un programa, ni demuestra que las declaraciones originales fueran falsas. Su mensaje es que la magnitud del contraste no es independiente de la clasificación institucional, y por eso presento ambas versiones.}
+
+\input{diapositivas/22_lpi}
+\note{El tercer eje examina el poder adquisitivo. Entre cortes, en K de 2012 a 2015 la mediana nominal se mantiene en 2,200 pesos, pero la mediana real baja de 4,233.66 a 3,766.01, una diferencia de menos 467.65, mientras la recepción de K sube de 32.26 a 43.76\%. En A 2015--2018, la mediana nominal sube de 550 a 580, pero la real baja de 941.50 a 886.48. Es decir, mayor recepción coexiste con menor mediana real en dos ventanas. Pero K de 2018 a 2021 es un contraejemplo: la mediana real sube de 4,279.56 a 5,438.89, y la recepción baja ligeramente; no puedo hablar de erosión uniforme. Ahora, ese cambio entre cortes no es el cambio de las mismas personas. Entre continuos con monto íntegro en ambas visitas, la mediana del cambio individual en K 2012--2015 es menos 40.26 pesos, mucho menor que la caída transversal, y no es robusta a la fecha de precios: con los doce meses previos es menos 13.59 y con el año de entrevista cambia de signo, 5.86, con intervalos que incluyen cero. En A 2015--2018 es menos 55.02 y el signo se mantiene. Esto es compatible con una contribución de la composición de los receptores, pero no cuantifico qué parte corresponde. Finalmente, frente a la Línea de Pobreza por Ingresos, la mediana de la razón es 92.84\% en K 2012 y 78.22\% en 2015, alrededor de 20\% para A, y 43.66\% para A5 en 2021. Una razón menor que uno no demuestra pobreza, y una mayor no demuestra suficiencia.
+
+La gráfica sugiere que las pensiones bajaron, pero siguiendo a las mismas personas casi no perdieron: la baja viene de quién entró. El apoyo sí perdió un poco por la inflación, y cubre una parte pequeña de la línea de pobreza.}
+
+\input{diapositivas/24_separador}
+
+
+
+% \input{diapositivas/25_aporte}
+% \note{¿Qué aporta el trabajo? Desde la Actuaría, tres cosas: definir con precisión el objeto probabilístico, porque cambiar el denominador cambia la cantidad que se estima aunque el número de incorporaciones sea el mismo; tratar el tiempo con ventanas desiguales y sin convertir proporciones en tasas anuales; y separar la valoración económica de los montos, mediante precios constantes y la referencia LPI, de una capitalización, un descuento o una tasa de reemplazo. Además distingo la muerte de la no respuesta, siguiendo a Kurland y coautores, y distingo intervalos, cotas y sensibilidades como tres objetos de incertidumbre. Desde la ciencia de datos, el aporte es una cadena trazable y reproducible: diecisiete fuentes unidas con controles de integración y huellas SHA-256, contratos de variables, notebooks del 01 al 10, remuestreo que preserva la dependencia por folio o persona, reglas de soporte fijadas antes de calcular y criterios de divulgación. Quiero ser precisa sobre la originalidad: el trabajo emplea procedimientos estadísticos establecidos; su contribución es una integración empírica y de interpretación en poblaciones y ventanas específicas, que ya cuenta con antecedentes como DeGraff, Wong y Orozco-Rocha, y Perez-Arce y coautores.}
+
+\input{diapositivas/26_limitaciones}
+\note{A la izquierda, las limitaciones de datos y medición. K y A son respuestas de encuesta con cambios de cuestionario, no registros administrativos. Los montos no son ingreso completo ni suficiencia, A incluye especie y el patrimonio puede ser compartido con el cónyuge. Quienes vuelven a ser entrevistados son una selección, y el ajuste no corrige mortalidad ni ausencia. La muestra no está ponderada y los intervalos por hogar no incorporan UPM ni estratos, así que probablemente son más estrechos de lo real. Y en A, como muchos reciben la misma cuota, la mediana no varía y un intervalo [0, 0] no prueba igualdad. A la derecha, las limitaciones de alcance: el estudio no permite estimar cifras nacionales ni efectos causales; no mide ingreso total, suficiencia ni pobreza; no identifica primeras altas ni incidencia en tiempo real; no permite afirmar que en A los grupos sean iguales; y no evalúa reglas de elegibilidad, monto óptimo ni costo fiscal.}
+
+\input{diapositivas/27_separador}
+
+
+\input{diapositivas/28_conclusion}
+\note{Respondo la pregunta principal: la recepción previa y el nivel socioeconómico sí se relacionan con quién se incorpora y cuánto recibe, pero no de forma uniforme, depende de la vía, la ventana y la situación inicial. Por eso ampliar la recepción y alcanzar más recursos deben evaluarse juntos. Hipótesis I: en pensiones 2012--2015 los nuevos reciben menos que los continuos, aunque la magnitud depende de qué pensiones se incluyan, en apoyos no hay evidencia. Hipótesis II: en pensiones, quien entra sin nada recibe más que quien ya tenía otra vía, en 2012--2015 son 85.6 pesos más y en 2018--2021 son 815.8, en apoyos no hay diferencia clara. Hipótesis III: en apoyos 2003--2012 el cuartil de menor patrimonio se incorpora más, pero en otras ventanas esa diferencia no es estable.}
+
+
+\input{diapositivas/30_fin} % MEEEEEEEGA CHECAR
+\note{Muchas gracias. Quedo atenta a sus preguntas.}
+
+\input{diapositivas/31_referencias}
+
+\end{document}

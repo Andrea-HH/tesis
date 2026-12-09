@@ -1,0 +1,26 @@
+\begin{frame}[fragile]{Sensibilidad de medición institucional: código 08}
+\begin{columns}[T,onlytextwidth]
+\column{0.56\textwidth}
+\begin{center}\begin{tikzpicture}
+\begin{axis}[ybar,width=0.95\linewidth,height=3.7cm,bar width=14pt,symbolic x coords={Nuevos,T,C},xtick=data,ymin=0,ymax=1750,axis lines*=left,ymajorgrids,grid style={ink!10},
+ tick label style={font=\small},legend style={font=\scriptsize,draw=none,fill=none,at={(0.5,1.02)},anchor=south,legend columns=2},enlarge x limits=0.25,
+ nodes near coords,every node near coord/.append style={font=\scriptsize}]
+\addplot[fill=coral,draw=none] coordinates{(Nuevos,1469)(T,1090)(C,376)};
+\addplot[fill=teal,draw=none] coordinates{(Nuevos,539)(T,489)(C,49)};
+\legend{Principal,Alternativa estricta}
+\end{axis}
+\end{tikzpicture}\end{center}
+\src{K 2012--2015. Cuadro 6.16; 4\,999 réplicas por folio, semilla 20261023.}
+
+
+\column{0.42\textwidth}
+\stat[coral]{\$85.6 → \$1\,027.1}{T $-$ C}
+\vspace{0.04cm}
+
+\stat[teal]{\mn \$3\,286.7 → \mn \$513.5}{nuevos $-$ continuos}
+\vspace{0.04cm}
+\stat[lilac]{12.72\% vs 4.61\%}{incorporación sin 08: T (489/3\,843) vs C (49/1\,063)\\en el principal 28.36\% y 35.37\%}
+\end{columns}
+\vspace{0.05cm}
+
+\end{frame}

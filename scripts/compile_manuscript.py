@@ -32,14 +32,9 @@ def main() -> None:
     elif name == 'tectonic':
         commands = [[engine, '--keep-logs', '--keep-intermediates', '--outdir', 'build', 'main.tex']]
     elif name in ['pdflatex', 'xelatex']:
-        if not (bibtex := shutil.which('bibtex')):
-            raise SystemExit('BibTeX no está disponible: instalarlo o usar latexmk/Tectonic.')
+        # La bibliografía APA 7 es manual (thebibliography): tres pasadas sin BibTeX.
         tex = [engine, '-interaction=nonstopmode', '-halt-on-error', '-output-directory=build', 'main.tex']
-        subprocess.run(tex, cwd=directory, check=True)
-        environment = dict(os.environ)
-        environment['BIBINPUTS'] = str(directory) + os.pathsep + environment.get('BIBINPUTS', '')
-        subprocess.run([bibtex, 'main'], cwd=output, env=environment, check=True)
-        commands = [tex, tex]
+        commands = [tex, tex, tex]
     else:
         raise SystemExit(f'Motor no admitido: {name}')
     for command in commands:

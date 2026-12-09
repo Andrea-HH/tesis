@@ -1,0 +1,26 @@
+\tcbset{cuadrito/.style={colback=#1!14,colframe=#1!14,boxrule=0pt,arc=2.5mm,
+  left=2.6mm,right=2.4mm,top=3mm,bottom=3mm,fontupper=\footnotesize\raggedright}}
+\begin{frame}[fragile]{Incertidumbre: cómo se construyen los intervalos}
+\vfill
+\begin{tcbraster}[raster columns=3,raster equal height=rows,raster column skip=3mm,raster row skip=3mm]
+\begin{tcolorbox}[cuadrito=teal]
+{\bfseries\color{teal}\small Qué se remuestrea}\par\vspace{0.12cm}
+Unidad: folio \texttt{cunicah} (hogar de origen). Cada réplica toma hogares completos, con todos sus integrantes y visitas.\par\vspace{0.15cm}
+IC al 95\% por percentiles: $\big[\hat\theta^{*}_{(2.5\%)},\ \hat\theta^{*}_{(97.5\%)}\big]$\par\vspace{0.15cm}
+Entre 1\,999 y 9\,999 réplicas según el indicador. Sin IC si hay menos de 20 casos.
+\end{tcolorbox}
+\begin{tcolorbox}[cuadrito=sun]
+{\bfseries\color{sun!70!black}\small Por qué por hogar}\par\vspace{0.12cm}
+Los cónyuges que viven bajo el mismo techo no son observaciones independientes: comparten ingresos, patrimonio y, a veces, la pensión.\par\vspace{0.15cm}
+Remuestrear el hogar completo respeta esa dependencia.
+\end{tcolorbox}
+\begin{tcolorbox}[cuadrito=coral]
+{\bfseries\color{coral}\small Limitación}\par\vspace{0.12cm}
+No se incorporan las UPM ni los estratos del diseño complejo de ENASEM.\par\vspace{0.15cm}
+Se suponen más unidades independientes de las reales, así que la varianza tiende a subestimarse y los IC salen más estrechos de lo que deberían.\par\vspace{0.15cm}
+Los IC son exploratorios, puntuales y no nacionales.
+\end{tcolorbox}
+\end{tcbraster}
+\vfill
+
+\end{frame}

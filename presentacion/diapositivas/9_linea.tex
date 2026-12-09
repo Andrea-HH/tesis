@@ -1,0 +1,26 @@
+\begin{frame}[fragile]{ENASEMsimple v2: seis rondas, una población}
+\begin{center}
+\begin{tikzpicture}[x=0.64cm]
+  \draw[line width=2pt,ink!25] (-0.3,0) -- (20.3,0);
+  \foreach \yr/\x/\c/\n in {2001/0/coral/6\,812,2003/1.28/coral/6\,970,2012/7.04/teal/8\,888,2015/8.96/teal/9\,640,2018/10.88/lilac/9\,107,2021/12.8/sun/9\,424}{
+    \fill[\c] ({\x*1.5625},0) circle (0.2);
+    \node[above=3pt,font=\small\bfseries] at ({\x*1.5625},0) {\yr};
+    \node[below=4pt,font=\footnotesize,text=\c!80!black] at ({\x*1.5625},0) {\n};}
+  \node[font=\tiny,text=ink!60] at (1,0.75) {2 años};
+  \node[font=\tiny,text=ink!60] at (6.5,0.75) {9 años};
+  \node[font=\tiny,text=ink!60] at (12.5,0.75) {3};
+  \node[font=\tiny,text=ink!60] at (15.5,0.75) {3};
+  \node[font=\tiny,text=ink!60] at (18.5,0.75) {3};
+  \node[font=\scriptsize,text=ink!70,anchor=west] at (-0.3,-1.15) {entrevistas directas de 60+ por ronda (intervalos nominales entre rondas, en años)};
+\end{tikzpicture}
+\end{center}
+\vspace{-0.15cm}
+\begin{columns}[T,onlytextwidth]
+\column{0.23\textwidth}\stat[coral]{99\,676}{registros persona--ronda}
+\column{0.23\textwidth}\stat[teal]{27\,171}{personas únicas}
+\column{0.23\textwidth}\stat[lilac]{50\,841}{persona--ronda directas 60+}
+\column{0.23\textwidth}\stat[sun]{18\,158}{personas directas 60+}
+\end{columns}
+\vspace{0.12cm}
+\begin{pill}[lilac]\footnotesize\textbf{Persona--ronda:} el registro de una persona en una ronda. No equivale a personas distintas ni a años-persona.\end{pill}
+\end{frame}

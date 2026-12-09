@@ -1,0 +1,219 @@
+\chapter{Procedencia del código y reproducción de los resultados}
+\label{an:reproduccion}
+
+\section{Versión de referencia y alcance de la disponibilidad}
+
+La reconstrucción editorial de esta tesis utiliza la evidencia y el código
+del repositorio \url{https://github.com/Andrea-HH/tesis}, identificado por
+el commit
+\begin{center}
+\texttt{6a90c38b795ae94786ec2a50ec9df9f83367e7e0}.
+\end{center}
+El identificador establece una versión verificable del código consultado, no atribuye a ese commit la nueva organización de siete capítulos ni una
+ejecución de análisis durante esta reconstrucción.
+
+El repositorio conserva módulos, scripts, contratos, fuentes del manuscrito,
+cuadros seleccionados, figuras y el informe académico. En la copia
+inspeccionada no están presentes los directorios \path{data/raw},
+\path{data/interim} ni \path{data/processed}. Por tanto, la disponibilidad
+del código permite examinar definiciones y procedimientos, pero no
+recalcular íntegramente las estadísticas sin recuperar los insumos
+correspondientes. Las condiciones de acceso a ENASEM se consultan en el
+sitio del estudio. La referencia al repositorio no sustituye el acceso
+autorizado a microdatos ni su documentación \citep{mhas2026condiciones}.
+
+Se distinguen tres niveles de revisión. La compilación editorial transforma
+los archivos LaTeX, la bibliografía y las imágenes en un PDF. La validación
+de agregados coteja tablas, cifras, huellas y manifiestos existentes. La
+reproducción analítica vuelve a construir los productos desde los
+microdatos y las fuentes monetarias. El éxito de la primera no demuestra
+la segunda ni la tercera. Los registros históricos de validación
+documentados por el proyecto se conservan como antecedentes de sus
+ejecuciones, sin presentarlos como pruebas nuevamente ejecutadas para esta
+edición.
+
+\section{Organización de la cadena analítica}
+
+Las rutas de este apartado son relativas a la raíz del repositorio.
+\path{src/tesis_enasem/project_paths.py} centraliza las ubicaciones de
+fuentes, datos intermedios, datos procesados, diccionarios, resultados y
+manuscrito. La compatibilidad con nombres históricos no autoriza a recrear
+directorios retirados ni a usar un producto anterior en lugar de la versión
+revisada.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{p{0.20\textwidth}p{0.36\textwidth}p{0.36\textwidth}}
+\caption{Cadena de procedencia y productos de referencia}\label{tab:anexo-cadena-reproduccion}\\
+\toprule Etapa & Código o contrato & Producto y comprobación \\
+\midrule\endfirsthead
+\toprule Etapa & Código o contrato & Producto y comprobación (continuación) \\
+\midrule\endhead
+\bottomrule\endfoot
+Inventario y lectura & \path{diccionarios/inventario_fuentes.json}; \path{src/tesis_enasem/integration.py} & Identifica versiones y huellas. Lee códigos Stata sin confundirlos con números válidos. Las fuentes originales se localizan en \path{data/raw/}. \\
+Maestro y enlaces & \path{scripts/run_longitudinal_integration.py} & \path{data/processed/enasem_integrada_provisional.parquet}. Los enlaces izquierdos validados conservan la población maestra y no emparejan claves faltantes. \\
+Titularidad & \path{src/tesis_enasem/pension_ownership.py}; \path{scripts/run_pension_ownership_audit.py} & Auxiliares privados de personas-ronda, eventos y hogares; conserva causas de indeterminación y la orientación documental de cada ronda. \\
+Protección económica & \path{src/tesis_enasem/economic_protection.py}; \path{diccionarios/armonizacion_pensiones.json} & Lee \path{data/processed/armonizacion_economica_v1/}; construye recepción propia, unión y grupos sin sumar versiones monetarias. \\
+Precios y referencia LPI & \path{src/tesis_enasem/monetary_policy.py}; \path{diccionarios/contrato_monetario_politicas.json} & \path{data/interim/politicas_montos_suficiencia/}: fuentes, índices mensuales, líneas mensuales y agregados monetarios. \\
+Transiciones monetarias & \path{src/tesis_enasem/benefit_transitions.py}; contrato de transiciones & \path{data/interim/transiciones_montos_pensionarios/}: auditoría de integridad de captura, pares y comparaciones monetarias. \\
+Contraste basal & \path{src/tesis_enasem/central_analysis.py}; \path{src/tesis_enasem/central_supplement.py} & \path{data/interim/incorporacion_proteccion_propia/}: composiciones, proporciones, perfiles y diferencias de medianas, con sus manifiestos. \\
+Revisión y difusión & \path{src/tesis_enasem/quality_outputs.py}; \path{diccionarios/politica_calidad_divulgacion.json} & Selección de estadísticas revisadas, exclusiones por soporte y protección conjunta de ramas y derivados. \\
+Informe y manuscrito & \path{resultados/INFORME_GENERAL.md}; \path{manuscrito/}; \path{resultados/figuras/} & Cuadros e imágenes ya exportados. La compilación produce el documento; no repite las uniones o estimaciones. \\
+\end{longtable}
+\endgroup
+
+Los cuadernos \path{notebooks/01_INTEGRACION.ipynb} y
+\path{notebooks/02_EDA_COMPLETO.ipynb} permiten consultar las etapas
+consolidadas. Los contratos identifican también los cuadernos de trabajo
+06, 07 y 08 para recepción, precios y transiciones. Su mención documental
+no implica que todos los cuadernos ejecutados y sus salidas privadas estén
+incluidos en la copia pública. Para seguir una cifra se utiliza su cuadro,
+el agregado y el módulo que lo define; no se reconstruye su procedencia a
+partir del número de página de una versión histórica.
+
+\section{Controles y archivos necesarios para un recálculo}
+
+Una reproducción integral necesita la base maestra de la versión
+inventariada, las fuentes económicas originales, los puentes de claves,
+los auxiliares de titularidad y los registros de eventos. También necesita
+los archivos de INPC y LPI y sus huellas. El módulo monetario exige una
+serie mensual sin huecos y verifica la referencia y los archivos de origen, no sustituye esos archivos por cifras copiadas del texto.
+
+Los controles de identificación rechazan duplicados incompatibles en la
+fuente derecha y enlaces muchos-a-muchos no previstos. Los controles
+monetarios conservan la diferencia entre suma parcial e íntegra, la versión
+original y la atribución al beneficiario. Los manifiestos de insumos
+protegidos comparan huellas SHA-256 antes de continuar. Una discrepancia
+implica una versión distinta que debe documentarse y auditarse, no se
+soluciona suprimiendo la comprobación.
+
+El entorno del proyecto declara Python 3.11 o superior y sus dependencias
+en \path{pyproject.toml}. Los módulos incluyen pandas, NumPy, SciPy,
+statsmodels y PyArrow para lectura, transformaciones y procedimientos
+estadísticos. La instalación del entorno no recupera automáticamente los
+microdatos ni convierte en vigentes los comandos de una etapa anterior.
+Los scripts y tests permiten examinar las reglas implementadas, pero sus
+ejemplos sintéticos no verifican por sí solos los resultados empíricos.
+
+\section{Algoritmo de los estimandos conservados}
+
+El siguiente esquema resume matemáticamente la secuencia implementada, sin
+proponer nuevos cálculos. Sea $R_{ivt}$ el estado trivalente de recepción
+propia de la vía $v\in\{K,A\}$ y sea $\mathcal{J}_{ivt}$ el conjunto de
+eventos originales captados y atribuidos a la persona. Se utilizan las
+ventanas admitidas por los contratos: $K$ 2001--2003, 2012--2015 y
+2018--2021; $A$ 2003--2012, 2012--2015 y 2015--2018. La unión longitudinal
+se restringe a 2012--2015.
+
+\begin{enumerate}
+  \item Verificar identificadores, procedencia y huellas, conservar una
+  fila por persona-ronda. Separar modalidad, estado vital registrado y
+  causas de información desconocida.
+
+  \item Atribuir la rama del cuestionario a su beneficiario. Construir
+  $R_{ivt}$ sin convertir una ausencia de respuesta en negativa. Para
+  $U_{it}=R_{iKt}\lor R_{iAt}$, una afirmativa identifica unión afirmativa;
+  la negativa exige dos negativas.
+
+  \item Para la ventana $(a,b)$, seleccionar la cohorte directa de 60+
+  al origen y enlazar todos sus destinos. Mantener fuera del denominador
+  clasificable a fallecidos registrados, ausencias, modalidades excluidas,
+  conflictos y desconocidos, pero conservar sus conteos.
+
+  \item Entre las incorporaciones $R_{iva}=0$, $R_{ivb}=1$, distinguir
+  $T$ si $R_{i\bar v a}=0$, $C$ si $R_{i\bar v a}=1$ y otra vía ND
+  en el resto. Definir $R$ para recepción afirmativa en ambas visitas.
+  Calcular separadamente la composición de incorporados y la proporción
+  de incorporación dentro de cada conjunto basal clasificable.
+
+  \item Construir el monto íntegro captado solamente si todos los
+  eventos de la vía tienen importe válido:
+  \[
+  F_{ivt}=\sum_{j\in\mathcal{J}_{ivt}}m_{ijt},
+  \qquad
+  \text{si }|\mathcal{J}_{ivt}|>0
+  \text{ y cada }m_{ijt}\text{ es válido}.
+  \]
+  En otro caso, conservar ND. La captura parcial suma solo eventos
+  válidos y responde a un universo distinto.
+
+  \item Expresar cada monto en la unidad de poder adquisitivo común:
+  \[
+  F^{\mathrm{real}}_{ivt}
+    =F_{ivt}\frac{I_{\mathrm{ref}}}{I_{it}},
+  \]
+  con referencia septiembre de 2026 y periodo de precios asignado por
+  entrevista efectiva. Conservar las alternativas temporales ya
+  calculadas. Comparar con LPI solo cuando unidad, fecha y clasificación
+  territorial son compatibles.
+
+  \item Estimar por separado medianas entre grupos y cambios personales
+  $D_{iv}=F^{\mathrm{real}}_{ivb}-F^{\mathrm{real}}_{iva}$ entre pares
+  admisibles. La diferencia de medianas y la mediana de $D_{iv}$ no se
+  intercambian.
+
+  \item Reproducir el remuestreo con la unidad, semilla y número de
+  réplicas de cada agregado. Mantener conjuntamente integrantes y
+  visitas al remuestrear por folio. Informar soporte, réplicas no
+  estimables, empates y sensibilidad, sin seleccionar la versión por
+  exclusión de cero \citep{efron1982}.
+
+  \item Aplicar los controles de divulgación antes de exportar. Una
+  celda pequeña y sus contrastes reconstructivos se revisan en conjunto,
+  la supresión de una sola mediana puede ser insuficiente. Conservar
+  la separación entre incertidumbre muestral y cotas de identificación.
+\end{enumerate}
+
+La etapa central original utiliza la semilla 20261023 y 4,999 réplicas
+para determinados contrastes, varios complementos utilizan 1,999. La
+auditoría posterior documenta escenarios de 9,999 y otras semillas. Estos
+parámetros deben tomarse del agregado específico y su manifiesto, sin
+imponer un único valor retrospectivo a todos los cuadros. El remuestreo
+condicionado no recupera los montos de ausentes ni posteriores a la muerte
+\citep{kurland2009}.
+
+\section{Exportación protegida y verificación editorial}
+
+El repositorio incorpora un bloqueo explícito en
+\path{src/tesis_enasem/release_guard.py}. La función
+\path{block_legacy_export} detiene exportadores históricos cuando
+existe \path{diccionarios/politica_calidad_divulgacion.json}; indica usar
+la salida pública revisada mediante
+\path{scripts/export_quality_public.py}. Entre los scripts que invocan
+este control se encuentran los exportadores anteriores de CP1 y de
+titularidad. El bloqueo protege la redacción y las salidas revisadas frente
+a la restauración inadvertida de estadísticas antiguas. No debe eludirse
+retirando el contrato, cambiando su nombre o desactivando la función.
+
+La ruta pública revisada también requiere insumos auditados que no están
+incluidos en esta copia. Por ello, no se presenta aquí una secuencia de
+comandos como si bastara para reconstruir todas las cifras desde una
+descarga pública. Los cuadros e imágenes conservados permiten la
+compilación documental y su cotejo con el informe. La reestimación exige
+previamente completar la cadena de insumos autorizados y sus controles.
+
+El código original incluye \path{scripts/validate_manuscript.py},
+\path{scripts/compile_manuscript.py},
+\path{scripts/build_report_pdf.py} y
+\path{scripts/verify_compiled_thesis.py}. Su destino es el manuscrito y
+el informe del repositorio original. La versión de siete capítulos de
+esta entrega integra los cuadros y figuras existentes mediante sus rutas
+relativas, su compilación se realiza desde el archivo principal de esta
+carpeta. No se sustituye un resultado estadístico al corregir una ruta de
+imagen o resolver una referencia bibliográfica.
+
+La política de difusión conserva además la advertencia de un detalle
+monetario T8 de un grupo pequeño en el historial anterior. Corregir el
+árbol vigente no elimina esa exposición histórica. Esta entrega no
+reproduce el detalle, no reescribe el historial y no redistribuye archivos
+individuales. Los umbrales de revisión empleados por el proyecto son una
+política operativa conservadora, no una garantía universal ni un mínimo
+legal atribuido a ENASEM \citep{inegi2021confidencialidad}.
+
+La trazabilidad final consiste en conservar unidos definición, población,
+procedimiento, cifra e interpretación. Los archivos ausentes limitan el
+recálculo disponible, mientras que los códigos y contratos permiten
+precisar qué requeriría una reproducción integral. La nueva presentación
+del manuscrito conserva esa distinción y no utiliza la compilación del PDF
+como sustituto de una validación de los datos.

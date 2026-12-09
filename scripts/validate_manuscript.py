@@ -51,9 +51,15 @@ def validate_manuscript(directory: Path) -> tuple[int, int, int]:
         if len(included) != len(set(included)) or set(included) != expected:
             raise ValueError('main.tex debe incorporar todos los capítulos una sola vez.')
     bibliography_paths = re.findall(r'\\bibliography\{([^}]+)\}', main)
-    bibliography = '\n'.join(read_project_text((directory / name).with_suffix('.bib'))
-                              for names in bibliography_paths for name in names.split(',')) if bibliography_paths else read_project_text(directory / 'referencias.bib')
-    keys = re.findall(r'@\w+\s*\{\s*([^,\s]+)', bibliography)
+    if bibliography_paths:
+        bibliography = '\n'.join(read_project_text((directory / name).with_suffix('.bib'))
+                                  for names in bibliography_paths for name in names.split(','))
+        keys = re.findall(r'@\w+\s*\{\s*([^,\s]+)', bibliography)
+    else:
+        # Lista APA 7 manual (thebibliography): las claves son los \bibitem.
+        keys = re.findall(r'\\bibitem(?:\[(?:[^\[\]{}]|\{[^{}]*\})*\])?\{([^}]+)\}', text)
+        if not keys and (directory / 'referencias.bib').exists():
+            keys = re.findall(r'@\w+\s*\{\s*([^,\s]+)', read_project_text(directory / 'referencias.bib'))
     if len(keys) != len(set(keys)):
         raise ValueError('Claves bibliográficas repetidas.')
     citations = set()

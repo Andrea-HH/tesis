@@ -1,0 +1,34 @@
+\begin{frame}[fragile]{Incorporación conjunta K/A, 2012--2015}
+\begin{columns}[T,onlytextwidth]
+\column{0.55\textwidth}
+\vspace*{0.45cm}%
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \def\k{0.0016}\def\u{0.0098}
+ \fill[ink,rounded corners=2mm] (0,0) rectangle ({4592*\k},0.7);
+ \node[text=white,font=\footnotesize\bfseries,anchor=west] at (0.2,0.35) {4\,592 · cohorte basal con ambas negativas};
+
+ \fill[lilac,rounded corners=2mm] (0,-0.85) rectangle ({3846*\k},-0.15);
+ \node[text=white,font=\footnotesize\bfseries,anchor=west] at (0.2,-0.5) {3\,846 · reobservados clasificables};
+
+ \fill[coral,rounded corners=2mm] (0,-1.7) rectangle ({2188*\k},-1.0);
+ \node[text=white,font=\footnotesize\bfseries,anchor=west] at (0.2,-1.35) {2\,188 · se incorporan};
+
+ \node[font=\tiny,anchor=west,text=ink,text width=3.7cm] at ({2188*\k+0.15},-1.35) {1\,658 mantienen ambas negativas. \\112 comienzan a declarar ambas vías.};
+ \node[font=\scriptsize\bfseries,anchor=west,text=ink] at (0,-2.2) {Fuera del denominador principal: 746};
+ \fill[sun] (0,-2.8) rectangle ({319*\u},-2.45);
+ \fill[teal] ({319*\u},-2.8) rectangle ({518*\u},-2.45);
+ \fill[lilac] ({518*\u},-2.8) rectangle ({704*\u},-2.45);
+ \fill[coral] ({704*\u},-2.8) rectangle ({746*\u},-2.45);
+ \node[font=\tiny,anchor=north west,text=ink] at (0,-2.85) {319 fallecimientos};
+ \node[font=\tiny,anchor=north,text=ink] at ({418*\u},-3.15) {199 ausentes};
+ \node[font=\tiny,anchor=north,text=ink] at ({611*\u},-2.85) {186 sustitutos};
+ \node[font=\tiny,anchor=north east,text=ink] at ({746*\u},-3.15) {42 unión desc.};
+\end{tikzpicture}
+\column{0.43\textwidth}
+\stat[coral]{57\%}{\raggedright incorporación entre clasificables.}
+\vspace{0.05cm}
+\stat[ink]{48\%}{\raggedright sobre toda la cohorte (fracción detectada)}
+\vspace{0.05cm}
+\begin{pill}[teal]\footnotesize Más de la mitad de quienes no recibían K ni A en 2012 recibe al menos una vía en 2015. Solo 112 (5\%) por ambas.\end{pill}
+\end{columns}
+\end{frame}
