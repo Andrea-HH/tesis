@@ -1,0 +1,27 @@
+\begin{frame}[fragile]{Recepción propia por ronda}
+\begin{columns}[T,onlytextwidth]
+\column{0.64\textwidth}
+\begin{center}\begin{tikzpicture}
+\begin{axis}[ybar,width=0.95\linewidth,height=4.5cm,bar width=6.5pt,symbolic x coords={2001,2003,2012,2015,2018,2021},xtick=data,
+ ymin=0,ymax=95,axis lines*=left,ymajorgrids,grid style={ink!10},tick label style={font=\scriptsize},ylabel={\scriptsize \% de directas 60+ que recibe},
+ legend style={font=\scriptsize,draw=none,fill=none,at={(0.5,1.02)},anchor=south,legend columns=3},enlarge x limits=0.1,
+ nodes near coords,every node near coord/.append style={font=\tiny,rotate=90,anchor=west,/pgf/number format/fixed,/pgf/number format/precision=0}]
+\addplot[fill=coral,draw=none] coordinates{(2001,24.74)(2003,25.53)(2012,32.26)(2015,43.76)(2018,35.89)(2021,34.82)};
+\addplot[fill=teal,draw=none] coordinates{(2001,9.81)(2003,12.98)(2012,17.99)(2015,27.65)(2018,30.56)(2021,52.59)};
+\addplot[fill=ink,draw=none] coordinates{(2001,33.23)(2003,36.64)(2012,47.42)(2015,65.79)(2018,62.74)(2021,67.97)};
+\legend{K,A,Unión (K o A)}
+\end{axis}
+\end{tikzpicture}\end{center}
+
+\src{Cortes separados, no serie homogénea. Sin ponderación nacional.}
+
+
+\column{0.34\textwidth}
+{\bfseries\color{ink}\small Perfiles en 2021}\par\vspace{0.1cm}
+\stat[ink]{73\% vs. 66\%}{unión sin escolaridad vs con 10+ años}
+\stat[coral]{\$4\,033.70 vs \$16\,316.67}{mediana real K, sin escolaridad vs 10+ años}
+\end{columns}
+\vspace{0.05cm}
+
+{\small\bfseries\color{teal} Mayor recepción no equivale a mayor monto.}
+\end{frame}

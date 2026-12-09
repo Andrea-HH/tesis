@@ -1,0 +1,67 @@
+\begin{frame}[fragile]{Perfiles de incorporación y denominadores}
+
+\vspace{1mm}
+\begin{center}
+\begin{tikzpicture}[scale=0.8,transform shape,
+  box/.style={rounded corners=3mm,align=center,text=white,font=\footnotesize,inner sep=4pt},
+  q/.style={rounded corners=3mm,align=center,text=ink,font=\footnotesize\bfseries,
+            draw=ink,line width=1pt,fill=white,inner sep=4pt},
+  arr/.style={-{Stealth},line width=1.3pt,ink!50},
+  ln/.style={line width=1.3pt,ink!50},
+  lab/.style={font=\scriptsize,text=ink!80}]
+
+% Pregunta 1
+\node[q,text width=2.2cm] (q) at (0,0.2) {¿Recibía la vía en $a$?};
+
+\node[box,fill=lilac,text width=2.8cm] (r) at (3.4,1.5)
+  {\textbf{Continuos} $R$\\ \scriptsize ya la tenía y la conserva\\ $R_a=1,\ R_b=1$};
+\node[box,fill=ink,text width=2.8cm] (b) at (3.4,-0.9)
+  {\textbf{Basales sin la vía}\\ \scriptsize no la tenía al inicio\\ $R_a=0$};
+
+\draw[ln] (q.east)--(1.5,0.2);
+\draw[ln] (1.5,1.5)--(1.5,-0.9);
+\draw[arr] (1.5,1.5)--(r.west);
+\draw[arr] (1.5,-0.9)--(b.west);
+\node[lab,anchor=east] at (1.45,0.95) {sí};
+\node[lab,anchor=east] at (1.45,-0.5) {no};
+
+% Incorporación
+\node[box,fill=ink!70,text width=2.4cm] (n) at (7.6,-0.9)
+  {\textbf{Nuevos} $N$\\ \scriptsize la recibe en $b$\\ $R_b=1$};
+\draw[arr] (b.east)--(n.west);
+\node[lab,anchor=south] at (5.6,-0.85) {sí en $b$};
+
+% Pregunta 2
+\node[lab,font=\scriptsize\bfseries,anchor=south] at (11.5,0.8) {¿Tenía la \emph{otra} vía en $a$?};
+\node[box,fill=teal,text width=3.4cm] (t) at (11.5,0.25)
+  {\textbf{T}: no\\ \scriptsize no tenía ninguna de las dos};
+\node[box,fill=coral,text width=3.4cm] (c) at (11.5,-0.9)
+  {\textbf{C}: sí\\ \scriptsize ya tenía la otra y suma esta};
+\node[box,fill=sun!90!black,text width=3.4cm] (h) at (11.5,-2.05)
+  {\textbf{H}: no se sabe\\ \scriptsize dato faltante};
+
+\draw[ln] (n.east)--(9.4,-0.9);
+\draw[ln] (9.4,0.25)--(9.4,-2.05);
+\draw[arr] (9.4,0.25)--(t.west);
+\draw[arr] (9.4,-0.9)--(c.west);
+\draw[arr] (9.4,-2.05)--(h.west);
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{-1mm}
+\begin{columns}[T,onlytextwidth]
+\column{0.30\textwidth}\centering
+{\footnotesize\bfseries\color{teal}Composición}\par\vspace{1mm}
+{\footnotesize$\displaystyle \pi_{g} = \frac{N_{g}}{N_{\text{nuevos}}}$}\par\vspace{0.5mm}
+{\scriptsize\color{ink!70}$g\in\{\text{T},\text{C},\text{H}\}$}
+\column{0.38\textwidth}\centering
+{\footnotesize\bfseries\color{coral}Proporción de incorporación}\par\vspace{1mm}
+{\footnotesize$\displaystyle p^{\text{obs}} = \frac{N_{\text{T}}}{N_{\text{basal reobservada}}}$}
+\column{0.30\textwidth}\centering
+{\footnotesize\bfseries\color{sun!70!black}Fracción detectada}\par\vspace{1mm}
+{\footnotesize$\displaystyle f = \frac{N_{\text{T}}}{N_{\text{basal}}}$}
+\end{columns}
+\vspace{3mm}
+{\scriptsize\color{ink!70}$N_{\text{basal}}$: cohorte basal sin K ni A; $N_{\text{basal reobservada}}$: la parte que se reobservó y clasificó. Las tres son proporciones de toda la ventana: el denominador son personas.\par}
+\end{frame}

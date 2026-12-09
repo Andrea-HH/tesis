@@ -1,0 +1,43 @@
+% Cálculo con base en el Cuadro 6.4 (BT: N observado e incorporados).
+% Años-persona aproximados = (N_obs + (N_obs - I)) / 2 * años nominales de la ventana.
+\begin{frame}[fragile]{La incorporación es un flujo: proporción vs.\ tasa anual}
+\pgfplotsset{flujo/.style={ybar,width=\linewidth,height=4.3cm,bar width=10pt,
+ symbolic x coords={v1,v2,v3},xtick=data,xticklabel style={font=\scriptsize,align=center},
+ ymin=0,ymax=38,axis lines*=left,ymajorgrids,grid style={ink!10},tick label style={font=\scriptsize},
+ enlarge x limits=0.22,title style={font=\small\bfseries,text=ink,yshift=-4pt},
+ nodes near coords,every node near coord/.append style={font=\tiny,/pgf/number format/fixed,/pgf/number format/precision=0}}}
+
+\begin{center}{\scriptsize\color{ink!80}Desde ambas negativas (BT) \qquad
+\tikz[baseline=-0.6ex]\fill[teal] (0,-0.08) rectangle (0.3,0.08); \% en toda la ventana \qquad
+\tikz[baseline=-0.6ex]\fill[sun] (0,-0.08) rectangle (0.3,0.08); por 100 años-persona}\end{center}
+\vspace{-0.25cm}
+
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{tikzpicture}
+\begin{axis}[flujo,title={K},
+ xticklabels={{2001--03\\ \tiny 2 años},{2012--15\\ \tiny 3 años},{2018--21\\ \tiny 3 años}}]
+\addplot[fill=teal,draw=none] coordinates{(v1,7.7)(v2,28.4)(v3,14.2)};
+\addplot[fill=sun,draw=none] coordinates{(v1,4.0)(v2,11.0)(v3,5.1)};
+\end{axis}
+\end{tikzpicture}
+
+\column{0.5\textwidth}
+\begin{tikzpicture}
+\begin{axis}[flujo,title={A},
+ xticklabels={{2003--12\\ \tiny \textbf{9 años}},{2012--15\\ \tiny 3 años},{2015--18\\ \tiny 3 años}}]
+\addplot[fill=teal,draw=none] coordinates{(v1,28.4)(v2,31.4)(v3,24.1)};
+\addplot[fill=sun,draw=none] coordinates{(v1,3.7)(v2,12.4)(v3,9.2)};
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+
+\vspace{0.05cm}
+\begin{center}
+{\footnotesize\bfseries\color{sun}Tasa por años-persona}\par\vspace{1.5mm}
+{\small$\displaystyle \text{tasa} = \frac{N_{\text{incorpora}}}{AP}\times 100
+\qquad\qquad AP \approx \frac{N_{\text{inicio}} + N_{\text{final}}}{2}\,\Delta t$}\par\vspace{1mm}
+{\scriptsize\color{ink!70}$N_{\text{final}}$: siguen sin recibir al final. $\Delta t$: años de la ventana.}
+\end{center}
+\src{Cálculo con base en el Cuadro 6.4. Supone incorporación en la ventana, solo reentrevistados sin IC.}
+\end{frame}

@@ -1,0 +1,21 @@
+\begin{frame}[fragile]{Poder adquisitivo, cambios individuales y LPI}
+\begin{columns}[c,onlytextwidth]
+\column{0.50\textwidth}
+\begin{center}\begin{tikzpicture}
+\begin{axis}[ybar,width=0.95\linewidth,height=3.4cm,bar width=16pt,symbolic x coords={2012,2015,2018,2021},xtick={2012,2015,2018,2021},ymin=0,ymax=6500,axis lines*=left,ymajorgrids,grid style={ink!10},
+ tick label style={font=\scriptsize},ylabel={\scriptsize mediana real K, pesos},enlarge x limits=0.15,nodes near coords,every node near coord/.append style={font=\tiny,/pgf/number format/fixed,/pgf/number format/precision=2}]
+\addplot[fill=coral,draw=none] coordinates{(2012,4233.66)(2015,3766.01)};
+\addplot[fill=teal,draw=none] coordinates{(2018,4279.56)(2021,5438.89)};
+\end{axis}
+\end{tikzpicture}\end{center}
+\vspace{0.1cm}
+\src{Razón $<1$ no clasifica pobreza; razón $>1$ no prueba suficiencia. Restar medianas de cortes no es la mediana de cambios individuales.}
+
+\column{0.47\textwidth}
+\begin{card}[teal]\footnotesize\textbf{Razón prestación/LPI (mediana)}\\
+K: \hl{93\%} (2012) $\to$ \hl{78\%} (2015)\\
+K: \hl{96\%} (2018) $\to$ \hl{119\%} (2021)\\
+A: \hl{21\%} (2015) $\to$ \hl{20\%} (2018)\\
+A5 2021: \hl{44\%} (4\,758 importes válidos)\end{card}
+\end{columns}
+\end{frame}

@@ -1,258 +1,275 @@
 \chapter{Introducción}
 \label{cap:introduccion}
 
-\section{Envejecimiento y protección económica en México}
-\label{sec:problema-proteccion}
+\section{Contexto de la investigación}
 
-El envejecimiento demográfico hace necesario examinar tanto el acceso a recursos
-durante la vejez como las diferencias en su cuantía y continuidad. La Encuesta
-Nacional de la Dinámica Demográfica (ENADID) 2023 estimó que la proporción
-de personas de 60 años o más en México aumentó
-de 12,3\% en 2018 a 14,7\% en 2023 \citep[p.~2]{inegi2024enadid}.
-El dato sitúa el problema en una transformación de la estructura por edad;
-no implica que todas las personas mayores tengan las mismas necesidades,
-recursos o trayectorias laborales. La referencia de 2023 ofrece contexto
-demográfico, mientras que el periodo empírico de esta investigación termina
-en la ronda nominal de 2021.
+El envejecimiento de la población mexicana plantea preguntas sobre los
+recursos con los que las personas sostienen su vida cotidiana y sobre las
+diferencias que se acumulan antes y después del retiro laboral. De acuerdo
+con la conciliación demográfica y las proyecciones del Consejo Nacional de
+Población, la proporción de personas de 60 años o más pasó de 6.4\% en 1990
+a 11.2\% en 2020, y se proyecta que alcance 24.1\% en 2050 y 34.2\% en
+2070 \citep{conapo2023}. El cambio se aprecia también en la estructura por
+edad. Entre el Censo de 1990 y la Encuesta Intercensal 2025, la base de la
+pirámide poblacional se estrechó y aumentó el peso de los grupos de 60 años
+o más (figura~\ref{fig:piramide-1990-2025})
+\citep{inegi_censo1990,inegi2026eic}. Este proceso sitúa la investigación
+en un contexto de creciente relevancia de la protección económica durante
+la vejez. El periodo analizado en esta tesis, 2001--2021, coincide con la
+aceleración de ese envejecimiento.
 
-En la vejez pueden coexistir ingresos laborales, pensiones, transferencias
-públicas, ayuda familiar y utilización de activos acumulados. Estas fuentes
-no son intercambiables. Una prestación periódica representa un flujo; el
-patrimonio es un stock y puede estar compartido o tener liquidez limitada.
-Del mismo modo, que una persona resida con alguien pensionado no acredita
-que tenga un derecho propio o que disponga de una proporción determinada de
-ese ingreso. La investigación distingue por ello recepción personal,
-recepción del cónyuge y recursos económicos totales, estos últimos fuera del
-alcance de los indicadores monetarios aquí analizados.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.85\textwidth]{figuras/contexto_piramide_1990_2025.png}
+  \caption{Estructura de la población de México por edad y sexo, 1990 y 2025.}
+  \label{fig:piramide-1990-2025}
+  {\footnotesize Fuente: elaboración propia con datos del Censo de Población
+  y Vivienda 1990 (porcentajes sobre población con edad especificada) y de la
+  Encuesta Intercensal 2025 de INEGI. Cada barra representa el porcentaje del
+  total de la población; en café, los grupos de 60 años o más en 2025.\par}
+\end{figure}
 
-El sistema mexicano reúne instituciones, contingencias y reglas de acceso
-heterogéneas. Las pensiones pueden corresponder a retiro, invalidez,
-accidente o derechos de supervivencia; los apoyos públicos pueden incluir
-prestaciones de vejez, otras transferencias monetarias y recursos en especie.
-La expansión de los programas federales y locales durante 2001--2021 modificó
-edades y ámbitos de elegibilidad, importes y posibilidades de coexistencia
-con otras prestaciones \citep{setentamas2007,setentamas2012,pam2013,
-pam2014,bienestar2019,bienestar2021b}. Esa historia motiva estudiar conjuntamente
-quién recibe y cuánto recibe, sin atribuir a una regla la variación observada
-en una encuesta por el solo hecho de coincidir en el tiempo.
+Los recursos de las personas mayores pueden proceder del trabajo, las
+pensiones, los apoyos públicos, las transferencias familiares y el
+patrimonio acumulado. Estas fuentes cumplen funciones relacionadas, pero
+tienen distinta titularidad, periodicidad y estabilidad. Una prestación
+propia puede contribuir a la autonomía económica, mientras que un recurso
+compartido depende también de los arreglos del hogar. Por ello, identificar
+la presencia de una pensión o un apoyo constituye un primer paso para
+estudiar la protección económica, que debe acompañarse de información sobre
+sus montos y sobre las personas que los reciben.
 
-\section{Problema de investigación}
+En México, esta cuestión se inscribe en un sistema pensionario formado por
+instituciones y esquemas diversos. Su desarrollo histórico produjo reglas
+de acceso y beneficios heterogéneos, junto con intervenciones orientadas a
+ampliar la recepción de recursos fuera de los esquemas tradicionales
+\citep{villagomezramirez2015}. Esta organización hace pertinente examinar
+conjuntamente las pensiones y los apoyos captados por las encuestas. Las
+trayectorias laborales, la vinculación con instituciones y la situación
+familiar ofrecen mecanismos compatibles con diferencias de acceso y monto,
+aunque una asociación observada no permite determinar cuál de ellos la
+origina.
 
-Ampliar la recepción de alguna prestación puede reducir diferencias de acceso
-sin igualar los montos entre sus receptores. Si quienes se incorporan tienen
-importes menores que quienes ya declaraban recepción, la distribución del
-conjunto cambia aun cuando los continuos no experimenten una pérdida
-equivalente. A su vez, un incremento nominal puede resultar insuficiente
-para mantener el poder adquisitivo. Son procesos observacionalmente distintos:
-cambio de cobertura, cambio de composición, variación de la distribución
-monetaria y cambio de la misma persona.
+La oferta de apoyos públicos también cambió durante el periodo estudiado.
+Por ejemplo, la modificación de las reglas de la Pensión para el Bienestar
+de las Personas Adultas Mayores publicada en julio de 2021 estableció
+una edad general de acceso de 65 años \citep{bienestar2021b}. La relación
+entre cambios normativos y recepción debe examinarse considerando el
+momento de entrevista y el periodo recordado por cada pregunta. Una
+referencia al año anterior puede situar el recurso declarado antes de la
+modificación, por lo que la ronda nominal no identifica por sí sola la
+exposición individual a la regla.
 
-El problema requiere además separar protección propia de contexto familiar.
-La pensión del cónyuge puede constituir un recurso relevante en el hogar,
-pero no se transforma por ello en pensión del entrevistado. Tampoco la
-negativa de una pregunta pensionaria equivale a carecer de cualquier apoyo:
-la recepción puede aparecer en otra sección, permanecer desconocida o no ser
-identificable bajo la definición utilizada. La ausencia de una vía propia
-K/A es, por tanto, una condición de información y recepción definidas,
-no un diagnóstico de desprotección absoluta.
+La literatura ya ha estudiado estas dimensiones. \citet{degraff2018}
+analizan ingresos y patrimonio de la población que envejece en México y
+distinguen diferencias entre cortes de cambios de las mismas personas.
+En una comparación de China, India y México, \citet{perezarce2021}
+examinan por separado la recepción de prestaciones y el ingreso pensionario.
+Estos antecedentes muestran la utilidad de estudiar el acceso junto con
+los recursos recibidos, conservando las diferencias entre poblaciones,
+definiciones y procedimientos de cada investigación.
 
-Una comparación longitudinal añade otra dificultad. Los receptores
-observados en dos entrevistas son una selección de quienes estaban al inicio.
-Hay fallecimientos registrados, ausencias cuyo estado vital no se conoce,
-entrevistas por sustituto y respuestas monetarias incompletas. Estos destinos
-no deben reunirse bajo una única categoría de faltantes. Un cambio monetario
-solo calculable entre sobrevivientes reentrevistados no describe automáticamente
-a toda la cohorte, y una prestación posterior al fallecimiento no constituye
-un valor faltante que deba imputarse.
+El Estudio Nacional de Salud y Envejecimiento en México (ENASEM) ofrece una
+base longitudinal para abordar estas preguntas. Su diseño permite estudiar
+el envejecimiento desde una perspectiva que integra condiciones económicas,
+familiares y de salud en la población de 50 años o más
+\citep{wong2017}. Esta tesis utiliza información de las rondas 2001, 2003,
+2012, 2015, 2018 y 2021, incluidas en el marco de datos de ENASEMsimple
+\citep{enasem2025simple}, y concentra sus análisis principales en personas
+de 60 años o más. El seguimiento permite relacionar la recepción inicial,
+las incorporaciones observadas y los montos posteriores bajo criterios de
+comparabilidad explícitos.
 
-La tesis aborda estas distinciones mediante el Estudio Nacional de Salud y
-Envejecimiento en México (ENASEM), para 2001--2021 \citep{wong2017}. Emplea las seis
-rondas para describir el alcance de las fuentes disponibles y restringe las
-comparaciones temporales a ventanas con comparabilidad operacional condicionada.
-El mayor detalle monetario longitudinal se concentra en K 2012--2015 y
-A 2015--2018. El periodo general del estudio no implica que exista una serie
-homogénea de protección económica durante veinte años.
+\section{Planteamiento del problema}
 
-\section{Pregunta de investigación}
+La ampliación de la recepción de prestaciones constituye una dimensión
+relevante de la protección económica, pero no resume los recursos que
+obtienen sus beneficiarios. Una proporción mayor de receptores puede
+coexistir con montos bajos o con diferencias importantes entre grupos.
+Además, cuando se incorporan personas con prestaciones distintas, cambia
+la composición del conjunto de receptores. Una variación en su mediana
+puede reflejar cambios en los importes, en la composición o en ambos
+elementos. Interpretar esa variación exige identificar qué población se
+compara y qué recurso se está midiendo.
 
-La investigación adopta como pregunta central:
+La situación anterior a la incorporación añade una distinción sustantiva.
+Una persona que comienza a declarar una pensión puede haber recibido un
+apoyo público en la entrevista inicial. Otra puede haber negado ambas
+fuentes. Las dos presentan una incorporación a la vía analizada, pero su
+punto de partida es diferente. Separar estas situaciones permite estudiar
+la ampliación desde la ausencia basal de recepción identificada y la
+incorporación cuando ya se declaraba otra vía. También permite preguntar
+si los montos posteriores difieren según ese punto de partida.
+
+Esta distinción resulta pertinente para el contexto mexicano. La
+coexistencia de instituciones, contingencias pensionarias y apoyos públicos
+hace posible que una nueva respuesta afirmativa tenga significados
+económicos distintos. Puede acompañar una nueva fuente declarada, la
+continuidad de otra prestación o un cambio en la forma de registrar los
+recursos entre secciones de la encuesta. Para interpretar esas situaciones
+se requiere revisar las preguntas, sus destinatarios y las opciones
+institucionales. La coincidencia temporal con una modificación de política
+es un elemento contextual, no una identificación del programa recibido por
+cada persona.
+
+Los montos plantean otra dificultad. Los pesos declarados en distintas
+fechas corresponden a niveles de precios diferentes, por lo que su
+comparación requiere una referencia común de poder adquisitivo. Asimismo,
+las diferencias entre medianas de cortes sucesivos y los cambios
+individuales responden a preguntas distintas. Las primeras describen
+distribuciones cuya composición puede variar; los segundos requieren
+observar a las mismas personas y disponer de información monetaria
+comparable en ambas entrevistas. Ninguna de esas mediciones, por sí sola,
+representa la evolución del ingreso total.
+
+La observación longitudinal está condicionada por lo que ocurre durante el
+seguimiento. Los fallecimientos, las ausencias, las entrevistas por
+sustituto y las respuestas incompletas modifican las poblaciones sobre las
+que se calculan transiciones y cambios monetarios. La literatura
+metodológica distingue el seguimiento truncado por muerte de la falta de
+respuesta y vincula su tratamiento con la pregunta de investigación
+\citep{kurland2009}. En consecuencia, una ausencia posterior no puede
+interpretarse automáticamente como falta de recepción, y las trayectorias
+monetarias entre reentrevistados deben conservar ese condicionamiento.
+
+El problema de investigación consiste, por tanto, en relacionar recepción,
+situación basal y montos posteriores sin perder las diferencias entre
+conceptos y denominadores. El interés actuarial se sitúa en la medición de
+recursos durante la vejez, su continuidad observada y su poder adquisitivo,
+considerando la incertidumbre de las comparaciones. Este enfoque permite
+aportar evidencia sobre la heterogeneidad de las prestaciones captadas,
+dentro de los límites de información de ENASEM.
+
+\section{Preguntas de investigación}
+
+La pregunta central es:
 
 \begin{quote}
-¿En qué medida la incorporación a prestaciones económicas observadas en
-ENASEM representa una ampliación de la protección propia de los adultos
-mayores previamente sin recepción identificada, y cómo varían los montos
-recibidos según sus condiciones socioeconómicas y las prestaciones que ya
-tenían?
+¿Cómo se relacionan la recepción previa y las características
+socioeconómicas de las personas mayores observadas en ENASEM con su
+incorporación a pensiones y apoyos y con los montos que reciben
+posteriormente?
 \end{quote}
 
-La pregunta distingue la \emph{primera vía propia observada} en una pareja
-de rondas (con negativas explícitas K/A en el origen y con una nueva respuesta
-afirmativa en el destino) de la \emph{presencia de otra vía en el origen} (incorporación
-observada a una vía cuando ya se declaraba la otra al inicio).
-Esta última se describe como presencia de otra vía basal; el término
-complementariedad basal se utiliza únicamente en ese sentido operativo. No
-demuestra coexistencia simultánea al destino ni una prestación adicional:
-puede haber cambios de declaración o reclasificación cuya identidad
-administrativa no es identificable. Tampoco identifica
-la primera prestación de toda la vida, un alta administrativa ni la ausencia
-de cualquier otro recurso económico. K y A no son sistemas homogéneos.
-
-La evidencia distingue composición de nuevos receptores y probabilidad observada de incorporación entre negativas basales, con perfiles patrimoniales, sociodemográficos y montos posteriores. El contraste del capítulo~\ref{cap:resultados} incluye resultados nulos y contraejemplos; no identifica necesidad económica integral, causalidad o representatividad nacional. La primera vía exige negativas explícitas de ambas vías al inicio; desconocido no equivale a negativa.
-
-\section{Justificación económica, estadística y actuarial}
-
-La justificación económica reside en distinguir acceso de recursos recibidos.
-Una tasa de recepción informa sobre una vía de protección; una mediana
-condicionada a recepción caracteriza un nivel central entre beneficiarios.
-Ninguna resume por sí sola la suficiencia de ingreso de una persona o un hogar.
-Compararlas permite reconocer perfiles con mayor acceso a alguna prestación
-y, simultáneamente, importes relativamente bajos.
-
-La justificación estadística es atender la población de cada indicador.
-Los denominadores cambian cuando se requiere respuesta conocida, un importe
-válido, información geográfica para el umbral o dos mediciones de la misma
-persona. Las medianas son pertinentes ante distribuciones monetarias
-asimétricas, pero su coincidencia no demuestra igualdad distributiva. Los
-empates, la información incompleta y la composición de los grupos deben
-acompañar cualquier intervalo de incertidumbre.
-
-Desde la Actuaría interesa cómo los recursos se observan durante el
-envejecimiento y qué población queda representada cuando se condiciona al
-seguimiento. La muerte trunca la trayectoria individual; una ausencia puede
-ser temporal; un cambio de informante modifica la observabilidad sin
-demostrar que cesó la prestación. Esta perspectiva fundamenta sensibilidades
-de selección y continuidad, manteniendo separados los procesos. La actualización
-por inflación conserva poder adquisitivo comparable; no representa el valor
-presente actuarial de una corriente vitalicia.
-
-La contribución de Ciencia de Datos consiste en una cadena reproducible
-de identificación, titularidad, eventos, estados desconocidos y agregados.
-Esa construcción permite relacionar la evidencia transversal y longitudinal
-sin duplicar beneficios ni convertir la información del hogar en ingreso
-individual. La reproducibilidad sirve al argumento sustantivo y no sustituye
-la validación conceptual de las preguntas.
-
-\section{Objetivos}
-
-\subsection{Objetivo general}
-
-Caracterizar en ENASEM 2001--2021 qué parte de las incorporaciones
-observadas a las vías propias K y A corresponde a personas que negaban la
-otra vía en el origen y qué parte corresponde a quienes ya declaraban la otra vía; contrastar los montos reales de nuevos y continuos, su
-heterogeneidad sociodemográfica e institucional, y delimitar qué puede
-afirmarse ante fallecimientos, ausencia y cambios de instrumento.
-
-\subsection{Objetivos específicos}
+Para desarrollar esta pregunta se consideran las siguientes preguntas
+específicas:
 
 \begin{enumerate}
-\item Distinguir pensión propia K, pensión del cónyuge, apoyo propio A y
-prestación explícita de vejez A5, con sus superposiciones, negativas y
-estados desconocidos.
-\item Describir cobertura propia y diferencias por sexo, edad, escolaridad
-inicial, tamaño de localidad y actividad, utilizando denominadores
-compatibles con cada pregunta.
-\item Comparar montos nominales y reales bajo una referencia de precios
-común y valorar prestaciones parciales frente a una referencia económica
-histórica compatible, sin inferir ingreso total o pobreza.
-\item Diferenciar, entre nuevos receptores observados, a quienes
-negaban la otra vía propia en la ronda basal de quienes ya la declaraban;
-mantener un estado separado para respuestas desconocidas.
-\item Contrastar nuevos receptores observados y continuos en las ventanas
-monetarias centrales, examinando composición basal y evidencia institucional.
-\item Describir las características socioeconómicas basales disponibles,
-relacionando posición patrimonial relativa, situación K/A inicial y
-montos posteriores, sin inferir pobreza o necesidad integral.
-\item Distinguir variaciones de medianas transversales de cambios monetarios
-individuales y evaluar su precisión y sensibilidad temporal.
-\item Examinar quién permanece observable, fallece, responde por sustituto
-o presenta información insuficiente, sin atribuir a los no observados
-trayectorias monetarias desconocidas.
+  \item ¿Cómo se distribuye la recepción propia de pensiones y apoyos en
+  las seis rondas y entre grupos con distintas características
+  socioeconómicas?
+
+  \item En las ventanas comparables, ¿qué proporción de los nuevos
+  receptores negaba ambas vías al inicio y qué proporción ya declaraba
+  la otra? ¿Cómo difiere la incorporación según la posición patrimonial
+  basal?
+
+  \item ¿Qué diferencias presentan los montos reales posteriores entre
+  nuevos receptores y continuos, y entre incorporados con distinta
+  situación de recepción inicial?
+
+  \item ¿Cómo se distinguen los cambios de las medianas entre cortes de
+  los cambios monetarios de las mismas personas? ¿Qué representan las
+  prestaciones captadas frente a la Línea de Pobreza por Ingresos (LPI)?
+
+  \item ¿Qué conclusiones se conservan bajo las alternativas disponibles
+  de clasificación institucional, referencia temporal de precios y
+  observación durante el seguimiento?
 \end{enumerate}
 
-\section{Hipótesis y proposiciones contrastables}
-\label{sec:hipotesis}
+\section{Hipótesis de trabajo}
 
-La hipótesis orientadora es que \emph{una nueva recepción observada no siempre
-representa la primera vía propia identificada y que la incorporación puede
-coexistir con heterogeneidad sustantiva de los importes recibidos}.
-La relación con la desventaja socioeconómica es una pregunta abierta, no
-una conclusión de focalización comprobada. Las proposiciones económicas
-anteriores se preservan como contrastes complementarios.
+Las hipótesis organizan contrastes de una investigación exploratoria a
+partir de información ya examinada. Se evalúan por separado para cada vía
+y ventana con comparabilidad y soporte suficientes. No se presupone una
+misma dirección ni una diferencia uniforme entre periodos.
 
-Se organiza su evaluación en cuatro proposiciones:
+\begin{description}
+  \item[H1. Nuevos receptores y continuos.]
+  La mediana del monto real posterior difiere entre quienes se incorporan
+  a una vía y quienes declaran recepción de esa misma vía en ambas
+  entrevistas.
 
-\begin{enumerate}
-\item[\textbf{H1.}] En ventanas de comparabilidad suficiente puede coexistir
-mayor recepción con una variación no positiva de la mediana real entre
-receptores. Se contrastan por separado variaciones de cobertura y de monto;
-un contraejemplo con aumento real limita cualquier generalización.
-\item[\textbf{H2.}] La distribución monetaria de los nuevos receptores puede
-diferir de la de los continuos, y ese contraste puede variar entre K, A y
-subgrupos institucionales. La diferencia mediana y sus intervalos se evalúan
-sin presuponer que una coincidencia de medianas implique equivalencia.
-\item[\textbf{H3.}] Una reducción de la brecha de cobertura entre hombres y
-mujeres puede coexistir con diferencias monetarias persistentes entre
-receptores. El cambio de la brecha de montos se estima directamente:
-un intervalo que incluya cero no acredita un ensanchamiento o cierre.
-\item[\textbf{H4.}] Una fracción de quienes se incorporan a K o A ya
-declaraba la otra vía en la ronda basal; por tanto, nuevas recepciones de
-una vía y primera vía propia observada no son cantidades equivalentes.
-Se contrasta con conteos de recepción conocida, no con altas administrativas.
-\end{enumerate}
+  \item[H2. Recepción basal y monto posterior.]
+  Entre quienes se incorporan a una vía, la mediana del monto real
+  posterior difiere entre las personas que negaban ambas vías al inicio
+  y aquellas que ya declaraban la otra.
 
-La etiqueta H4 se refiere aquí a la presencia de otra vía basal entre
-incorporados. Las etiquetas H4 de las síntesis históricas del informe
-pertenecen a formulaciones anteriores y no son esta misma proposición.
+  \item[H3. Posición patrimonial e incorporación.]
+  Entre quienes negaban ambas vías al inicio, la proporción de
+  incorporación observada difiere entre los cuartiles patrimoniales
+  basales inferior y superior.
+\end{description}
 
-Estas proposiciones sistematizan una evidencia que ya fue explorada. No
-corresponden a un protocolo preregistrado ni convierten los contrastes
-seleccionados después del análisis en confirmación independiente. Los
-intervalos son puntuales y condicionados a la muestra observada.
-Las definiciones matemáticas y reglas para resultados nulos aparecen en el
-capítulo~\ref{cap:datos}; el balance de evidencia y contraejemplos se desarrolla
-en los capítulos~\ref{cap:resultados} y~\ref{cap:discusion}.
+La evaluación considera magnitudes, intervalos y soporte disponible. Un
+intervalo que incluya cero se interpreta como evidencia insuficiente para
+establecer una diferencia bajo el procedimiento utilizado, sin demostrar
+equivalencia. Cuando una comparación carece de soporte suficiente, se
+mantiene esa limitación. La composición de los nuevos receptores, los
+cambios individuales y la referencia LPI se examinan mediante los
+resultados descriptivos correspondientes. Las hipótesis no constituyen un
+protocolo confirmatorio formulado antes de observar la información.
 
 \section{Alcance y delimitaciones}
 
-La población principal comprende personas registradas vivas, de 60 años o más
-en cada visita, con entrevista directa. Se conserva el panel no balanceado:
-cada corte incluye a quienes cumplen su elegibilidad y cada intervalo sigue
-IDs verificables sin exigir seis presencias. Los sustitutos válidos se
-mantienen como sensibilidad. El maestro completo de \cpTotalRegistros{}
-personas-ronda y \cpTotalPersonas{} personas constituye el marco de integración,
-no el denominador de todos los resultados.
+El estudio tiene alcance descriptivo y exploratorio. Lo que mide son
+trayectorias muestrales condicionadas a la supervivencia y a la reentrevista
+entre rondas. No mide la incidencia continua de la incorporación en tiempo
+real ni describe a toda la población adulta mayor del país. Sus análisis
+principales consideran personas de 60 años o más con entrevista directa;
+en los pares longitudinales, la edad se establece al inicio de la ventana.
+Las seis rondas aportan descripciones de la recepción y los montos
+disponibles en cada visita. Las transiciones se restringen a las ventanas
+cuya comparabilidad operacional se documenta en la metodología. El periodo
+2001--2021 no se interpreta como una serie homogénea de veinte años.
 
-K y A son conceptos operacionales de la encuesta. K no acredita
-contributividad y A no equivale a una pensión no contributiva homogénea.
-Los montos representan eventos captados o sumas personales parciales; no
-ingreso económico completo. Se utilizan precios de septiembre de 2026 como
-referencia común, sin incorporar una ronda adicional del estudio.
+Se distinguen dos vías propias. La letra $K$ identifica la recepción
+captada en el bloque pensionario, que comprende distintas
+contingencias. La letra $A$ identifica el apoyo público adicional captado
+en dinero o especie, que puede reunir intervenciones diferentes. Estas
+convenciones no identifican por sí mismas contributividad ni un programa
+homogéneo de vejez. La pensión del cónyuge se conserva como contexto
+familiar. La opción explícita de apoyo de vejez denominada $A5$ se estudia
+en 2021, sin extender retrospectivamente esa identificación.
 
-Las rupturas de cuestionario limitan la lectura temporal. K 2003--2012 y
-K 2015--2018, así como A 2001--2003 y A 2018--2021, no se interpretan como
-altas o bajas homologadas. La mortalidad y las pérdidas son sensibilidades
-complementarias: no se estima supervivencia completa, ni se repondera por
-observación ni se imputan recursos posteriores al fallecimiento.
-Tampoco se desarrolla un modelo predictivo de vulnerabilidad.
+La ventana 2012--2015 concentra el seguimiento conjunto de $K$ y $A$.
+Las comparaciones monetarias longitudinales detalladas se concentran en
+$K$ 2012--2015 y $A$ 2015--2018. La continuidad describe respuestas
+afirmativas en dos visitas, mientras que la incorporación describe una
+transición desde una negativa basal. Una respuesta positiva anterior se
+conserva como antecedente: la incorporación de una ventana no identifica
+necesariamente la primera recepción de la vida ni una fecha administrativa
+de otorgamiento.
 
-\section{Contribución y organización de la tesis}
+Los montos se analizan en unidades mensuales y a precios de septiembre
+de 2026. Los cortes históricos conservan sumas parciales observadas;
+los contrastes monetarios longitudinales detallados exigen importes válidos
+en todos los eventos captados, sin acreditar la totalidad de las prestaciones
+reales. La recepción de alguna vía se distingue de
+una suma de importes: no se construye un ingreso total sumando $K$ y $A$.
+La comparación con la LPI caracteriza una prestación parcial frente a una
+referencia económica, sin clasificar pobreza individual o del hogar. El
+patrimonio se utiliza como posición relativa basal y se reconoce su
+posible titularidad compartida.
 
-La literatura ya estudia seguridad económica, fuentes de ingreso,
-dinámica transversal y longitudinal, y diferencias entre acceso y beneficio
-pensionario \citep{degraff2018,perezarce2021,garciagarcia2025}. El aporte
-particular consiste en separar incorporación a una nueva vía de primera
-vía propia observada y complementariedad, y relacionar este mapa con
-montos reales, nuevos y continuos, composición basal e instituciones
-en las ventanas centrales. El cruce de patrimonio basal, situación K/A y monto posterior permite
-contrastar perfiles, con incertidumbre y soporte explícitos. Su interpretación
-se somete a sensibilidad de medición institucional y de seguimiento. Esta
-contribución es descriptiva y delimitada: no identifica necesidad integral,
-efectos causales ni prioridad conceptual frente a toda la literatura.
+Las estimaciones se refieren a las poblaciones analíticas observadas. No
+incorporan un diseño muestral complejo validado para estos contrastes y no
+constituyen estimaciones nacionales. Sus asociaciones tampoco identifican
+efectos causales de reformas o programas. El trabajo no estima tasas de
+reemplazo, valores actuariales de rentas vitalicias ni solvencia financiera
+del sistema. Su contribución se concentra en la relación entre recepción
+inicial, incorporación observada y recursos posteriores, con incertidumbre
+y límites de medición explícitos.
 
-El capítulo~\ref{cap:marco} presenta conceptos, antecedentes y cronología
-institucional. El capítulo~\ref{cap:datos} define fuentes, universos y
-estimandos. El capítulo~\ref{cap:resultados} articula cobertura, montos,
-incorporación y continuidad, preservando nulos y contraejemplos.
-El capítulo~\ref{cap:discusion} discute el alcance de la hipótesis y de la
-contribución. Los anexos conservan la descripción complementaria de CP1
-y los pendientes reales de revisión.
+\section{Organización de la tesis}
+
+La tesis se organiza en siete capítulos. El primero plantea el contexto,
+el problema, las preguntas, las hipótesis y las delimitaciones. El segundo
+fundamenta la relevancia y la pertinencia actuarial; el tercero establece
+los objetivos. El cuarto desarrolla el sistema pensionario mexicano, los
+conceptos y los antecedentes empíricos. El quinto presenta los datos, las
+variables, las poblaciones y los métodos. El sexto reúne los resultados
+y su discusión sobre recepción, incorporación, perfiles socioeconómicos,
+montos reales, referencia LPI, cambios individuales y sensibilidades.
+El séptimo expone las conclusiones y recomendaciones. La bibliografía y
+los anexos completan las fuentes y la documentación de las comparaciones.

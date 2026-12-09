@@ -1,0 +1,167 @@
+\chapter{Cuadros complementarios y diagnósticos de las muestras}
+\label{an:cuadros-diagnosticos}
+
+\section{Propósito y unidades de lectura}
+
+Este anexo reúne los cuadros complementarios del diagnóstico inicial de
+ENASEMsimple, denominado CP1 en los productos del proyecto. Su función es
+mostrar la composición del marco, las modalidades de entrevista, el efecto
+de los filtros y las principales alertas de consistencia. Los cuadros
+conservan los agregados existentes, sin transformar una alerta documental
+en una corrección de microdatos.
+
+La población de estos cuadros es más amplia que la de los resultados
+principales. Incluye todas las edades y modalidades disponibles por ronda,
+salvo que el título indique un filtro. Por ello, sus denominadores no
+sustituyen los de personas vivas de 60 años o más con entrevista directa
+utilizados para recepción, ni los de pares clasificables o montos válidos
+utilizados para los contrastes. La descripción del producto corresponde a
+ENASEMsimple, versión 2 \citep{enasem2025simple}.
+
+Una persona puede aparecer en varias rondas. Los registros persona-ronda
+se cuentan por separado, mientras que las personas únicas del periodo se
+obtienen por la unión de sus claves. No deben sumarse los tamaños de las
+seis rondas para inferir el número de personas diferentes. Del mismo modo,
+observar una fila sobre fallecido no equivale a contar una entrevista
+directa de una persona viva.
+
+\section{Marco por ronda y modalidades de entrevista}
+
+El cuadro~\ref{tab:cp1-rondas} presenta registros, personas, edades
+clasificables y faltantes por ronda. La igualdad entre registros y personas
+dentro de cada visita refleja la unicidad persona-ronda del marco
+diagnosticado. Las entradas de nuevas personas y los destinos de seguimiento
+explican por qué los cortes no son una cohorte cerrada.
+
+\input{tablas/cp1_rondas.tex}
+
+El cuadro~\ref{tab:cp1-entrevistas} distingue entrevistas directas,
+sustitutos y entrevistas sobre fallecidos, separando seguimiento y nueva
+persona. Su composición ayuda a interpretar la disponibilidad de variables
+y la selección de los análisis económicos. Una modalidad ausente en una
+ronda tiene frecuencia cero; ello no significa que las demás modalidades
+representen la misma población a lo largo del periodo.
+
+\input{tablas/cp1_entrevistas.tex}
+\clearpage
+
+\section{Efecto de los filtros de muestra}
+
+Los cuadros~\ref{tab:cp1-muestras} y
+\ref{tab:cp1-muestras-ronda} describen alternativas de selección
+comparadas independientemente con el marco original. El primero separa
+registros y personas únicas; el segundo conserva el detalle por ronda.
+Las alternativas balanceadas cumplen una función diagnóstica y no
+sustituyen automáticamente la muestra principal.
+
+\input{tablas/cp1_muestras.tex}
+
+En particular, exigir seis presencias, seis entrevistas directas o edad
+mínima en todas las visitas selecciona poblaciones diferentes. La muestra
+con seis entrevistas directas y 60 años o más conserva 964 personas, frente
+a 18\,158 personas con al menos una entrevista directa elegible de 60 años
+o más durante el periodo. Esa diferencia muestra el costo de imponer
+balance completo. No demuestra que una de las muestras sea representativa
+ni que todos los excluidos hayan abandonado definitivamente el estudio.
+
+\clearpage
+\input{tablas/cp1_muestras_ronda.tex}
+\clearpage
+
+\section{Composición sociodemográfica del marco}
+
+Los cuadros siguientes conservan las distribuciones de sexo,
+escolaridad agrupada, estado conyugal y tamaño de localidad en el marco
+completo. No describen exclusivamente a receptores o a personas de 60 años
+o más. Las categorías de faltantes se mantienen para que el lector pueda
+identificar la parte del total que no se asigna a una categoría sustantiva.
+
+La escolaridad del producto se interpreta conforme a su definición de
+origen y no como una trayectoria educativa actualizada en cada visita.
+La localidad agrupada de estos cuadros tampoco debe sustituir la
+clasificación rural/urbana requerida por la LPI cuando los instrumentos
+usan umbrales diferentes. Los códigos de faltantes y los nombres
+operacionales se documentan en el
+anexo~\ref{an:diccionario-trazabilidad}.
+
+\input{tablas/cp1_sexo.tex}
+\input{tablas/cp1_edu_gru.tex}
+\clearpage
+\input{tablas/cp1_est_conyugal.tex}
+\input{tablas/cp1_urbano.tex}
+\clearpage
+
+\section{Disponibilidad empírica de variables}
+
+El cuadro~\ref{tab:cp1-cobertura} informa valores numéricos válidos sobre
+el total de cada ronda. Se trata de disponibilidad empírica en el marco,
+no de una tasa de respuesta entre todas las personas elegibles para cada
+pregunta. El resto del denominador puede contener distintas modalidades,
+universos y motivos de faltante.
+
+Se conservan las filas del cuadro diagnóstico original, incluidas
+orientación y cálculo serial. Su presencia documenta la amplitud del
+producto de origen; estas variables no se utilizan como resultados de
+salud ni como componentes de un índice nuevo en esta tesis. Cero valores
+válidos en una visita no equivale a inexistencia del atributo en la
+población. La comparación de disponibilidad requiere revisar instrumentos
+y universos, además del porcentaje resumido.
+
+\input{tablas/cp1_cobertura.tex}
+\clearpage
+
+\section{Presencia entre rondas, ausencias y retornos}
+
+El cuadro~\ref{tab:cp1-transiciones} describe la presencia de registros
+entre rondas nominales consecutivas. Su retención admite cualquier modalidad
+en destino, incluidas entrevistas sobre fallecidos. Por ello, es un
+diagnóstico de continuidad de registro y no una tasa de supervivencia,
+continuidad de pago o reentrevista directa. Los intervalos tampoco tienen
+igual duración, un porcentaje entre 2003 y 2012 no se compara como tasa
+anual con el de una ventana de tres años.
+
+\input{tablas/cp1_transiciones.tex}
+
+El cuadro~\ref{tab:cp1-ausencias} descompone las ausencias desde dos
+perspectivas. Sus dos primeras columnas usan el estado \texttt{tipent=5}
+en la ronda inmediatamente anterior, las dos últimas separan retorno
+posterior observado y ausencia de retorno registrado. Ambas parejas
+descomponen el mismo total, por lo que no deben sumarse las cuatro
+columnas. El primer criterio es un estado de registro y no una estimación
+de muertes ocurridas durante el intervalo.
+
+La falta de retorno después de 2021 está condicionada por el cierre
+temporal del archivo. Tampoco una ausencia previa sin retorno registrado
+identifica pérdida definitiva. Los análisis centrales utilizan sus
+propios destinos mutuamente excluyentes y conservan separados fallecimiento,
+ausencia de estado vital desconocido, sustituto y respuesta insuficiente.
+
+\input{tablas/cp1_ausencias.tex}
+
+
+\section{Alertas y alcance de los diagnósticos}
+
+El cuadro~\ref{tab:cp1-anomalias} conserva alertas sobre registros
+posteriores a un fallecimiento, diferencias de sexo y cambios de edad
+incompatibles con una progresión estricta. Son conteos agregados que
+justifican revisión, no indican por sí solos cuál registro es correcto.
+Su identificación no autoriza eliminar casos, corregir edades o asignar
+estados vitales sin una regla documentada.
+
+\input{tablas/cp1_anomalias.tex}
+
+La lectura conjunta de estos cuadros delimita tres aspectos. Primero, el
+marco contiene edades y modalidades que no pertenecen a cada población
+analítica. Segundo, completar el seguimiento o exigir información
+monetaria cambia el conjunto observado. Tercero, las alertas de integridad
+y las faltas de respuesta son fenómenos diferentes. Una base con claves
+únicas puede conservar incertidumbre de medición, y una compilación
+correcta de tablas no valida por sí sola la titularidad de un ingreso.
+
+La selección presentada permite reconstruir los denominadores generales
+sin trasladar al manuscrito todas las combinaciones exploradas en el
+proyecto. Las definiciones económicas, las ventanas y las sensibilidades
+con consecuencias sobre las conclusiones se desarrollan en metodología y
+resultados. La ruta documental y los límites de reproducción del conjunto
+se establecen en el anexo~\ref{an:reproduccion}.
+

@@ -4079,3 +4079,22 @@ El notebook 03 conserva resultados exhaustivos y ocho figuras comparativas; el i
 
 <!-- END salud_limites -->
 
+
+### 11.5 Correspondencia con la tesis v3 y la presentación v5 (09/12/2026)
+
+**Estado:** editorial; no se rehicieron análisis ni se modificaron estimaciones de este informe.
+
+La tesis v3 ([PDF de 178 páginas](../manuscrito/build/main.pdf), fuentes en `manuscrito/`) y la presentación v5 (`presentacion/`) sustituyen a la versión de 175 páginas. El único cálculo nuevo es una aproximación por años-persona que reutiliza los conteos publicados del cuadro de incorporación por situación inicial (filas de ambas negativas basales):
+
+$$\widehat{AP}\approx\frac{N_{\mathrm{obs}}+(N_{\mathrm{obs}}-I)}{2}\,\Delta t,\qquad \widehat\lambda=\frac{I}{\widehat{AP}}\times100.$$
+
+| Vía/ventana | N observado | Incorpora | % en la ventana | Años | Años-persona | Tasa por 100 a-p |
+|---|---:|---:|---:|---:|---:|---:|
+| K 2001–2003 | 3,738 | 286 | 7.7 | 2 | 7,190 | 4.0 |
+| K 2012–2015 | 3,843 | 1,090 | 28.4 | 3 | 9,894 | 11.0 |
+| K 2018–2021 | 2,700 | 384 | 14.2 | 3 | 7,524 | 5.1 |
+| A 2003–2012 | 2,388 | 678 | 28.4 | 9 | 18,441 | 3.7 |
+| A 2012–2015 | 3,849 | 1,210 | 31.4 | 3 | 9,732 | 12.4 |
+| A 2015–2018 | 2,497 | 603 | 24.1 | 3 | 6,586 | 9.2 |
+
+**Nota:** supone incorporación uniforme dentro de la ventana y duración nominal; solo reobservados clasificables; sin IC. Complementa, no sustituye, la proporción en la ventana. Las proporciones de este informe con denominador de personas no son tasas anuales. Las demás precisiones de la v3 (persona–ronda, ausencia de factores de expansión, dirección del sesgo del remuestreo por folio sin UPM ni estratos, intervalos $[0,0]$ por empates) ya estaban implícitas en las notas de este informe y se explicitan en el manuscrito.

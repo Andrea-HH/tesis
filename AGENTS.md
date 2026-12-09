@@ -12,8 +12,9 @@ selección preparada sin autorización explícita. No restaures as.py automátic
 La investigación vigente estudia ENASEM 2001–2021: incorporación a primera
 vía propia observada K/A frente a complementariedad, recursos monetarios,
 diferencias socioeconómicas y heterogeneidad institucional, conservando
-trayectorias y sensibilidad a mortalidad/ausencia. Título vigente (PDF de
-175 páginas y siete capítulos, 17/11/2026, en manuscrito/build/main.pdf):
+trayectorias y sensibilidad a mortalidad/ausencia. Título vigente (tesis v3: PDF de
+178 páginas y siete capítulos, 09/12/2026, en manuscrito/build/main.pdf,
+compilado desde las fuentes de manuscrito/; presentación v5 en presentacion/):
 «Pensiones y apoyos económicos en la vejez en México: recepción,
 incorporación y poder adquisitivo en ENASEM, 2001–2021». Pregunta central
 vigente (texto íntegro en README):
@@ -27,9 +28,11 @@ ENASEM representa una ampliación de la protección propia de los adultos
 mayores previamente sin recepción identificada, y cómo varían los montos
 recibidos según sus condiciones socioeconómicas y las prestaciones que ya
 tenían?»
-Las fuentes LaTeX de manuscrito/capitulos/ siguen siendo las de cinco
-capítulos; no recompilar sobre manuscrito/build/main.pdf hasta incorporar
-las fuentes de siete capítulos, porque se perdería la versión vigente.
+Las fuentes LaTeX de manuscrito/ son las de la tesis v3 (siete capítulos) y
+reproducen manuscrito/build/main.pdf; recompilar tras cambiar fuentes.
+Los exportadores históricos de src/ y scripts/ que escriben en los archivos
+de cinco capítulos (03_datos_metodologia, 04_analisis_exploratorio_resultados,
+05_discusion_conclusiones) son antecedentes: no ejecutarlos sobre la v3.
 No confundir primera vía observada K/A con primera alta de toda la vida o
 desprotección económica integral. La etapa09 estima posición socioeconómica basal × primera vía/complemento ×
 monto posterior (Informe10.8). Hay heterogeneidad, nulos y soporte limitado:
@@ -72,7 +75,9 @@ válidos de las etapas previas. No adoptar nuevos outcomes o modelos sin solicit
 | Informe, tabla e interpretación académica | resultados/INFORME_GENERAL.md |
 | Figura académica BrBG/BrBG_r | resultados/figuras/ |
 | Fuentes, literatura y notas documentales | investigacion/ |
-| Única bibliografía activa | investigacion/referencias.bib |
+| Bibliografía de la tesis (APA 7, thebibliography) | manuscrito/bibliografia_apa7.tex |
+| Catálogo documental BibTeX | investigacion/referencias.bib |
+| Presentación (Beamer) y su PDF | presentacion/ |
 | Redacción académica | manuscrito/capitulos/ |
 | Cuadro LaTeX exportado | manuscrito/tablas/ |
 | PDF y auxiliares locales | manuscrito/build/ |
@@ -148,8 +153,9 @@ estimaciones o archivos históricos por este ajuste editorial.
 
 Cada capítulo completo se conserva en un único archivo .tex, directamente en
 manuscrito/capitulos/, sin subcarpetas ni archivos independientes por sección.
-manuscrito/main.tex reúne los cinco capítulos y los dos anexos. Los cuadros
-exportados permanecen en manuscrito/tablas/ y el PDF en manuscrito/build/.
+manuscrito/main.tex reúne los siete capítulos, el resumen, la bibliografía y los
+tres apéndices de manuscrito/anexos/. Los cuadros exportados permanecen en
+manuscrito/tablas/, las figuras en manuscrito/figuras/ y el PDF en manuscrito/build/.
 Los exportadores actualizan bloques dentro del capítulo completo mediante
 tesis_enasem.project_paths; no recrean módulos separados.
 No volver a crear experiments/. Su única nota se conserva íntegra en

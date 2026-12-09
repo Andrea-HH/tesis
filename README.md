@@ -2,9 +2,16 @@
 
 **Título vigente:** *Pensiones y apoyos económicos en la vejez en México: recepción, incorporación y poder adquisitivo en ENASEM, 2001–2021.* Tesis del Programa de Honores en Actuaría, Universidad de las Américas Puebla. Autora: Andrea Hernández Huerta. Director: Dr. Rubén Blancas Rivera. Otoño de 2026.
 
-**Entrega vigente (17 de noviembre de 2026):** [PDF de la tesis](manuscrito/build/main.pdf), 175 páginas en siete capítulos y tres apéndices (A: diccionario operacional; B: cuadros complementarios y diagnósticos; C: procedencia del código). La versión de siete capítulos es una reconstrucción editorial que usa la evidencia y el código del commit `6a90c38b795ae94786ec2a50ec9df9f83367e7e0` (apéndice C.1); no rehízo análisis ni cambió estimaciones. El Informe General de 204 páginas se conserva sin cambios.
+**Entrega vigente (9 de diciembre de 2026):**
 
-> **Pendiente:** las fuentes LaTeX de `manuscrito/capitulos/` y `manuscrito/main.tex` todavía corresponden a la versión anterior de cinco capítulos (97 páginas). El PDF en `manuscrito/build/main.pdf` es la versión vigente y no se genera a partir de esas fuentes; recompilarlas sobrescribiría el PDF con la versión anterior hasta que se incorporen las fuentes de siete capítulos.
+| Archivo | Ubicación |
+|---|---|
+| Tesis v3, PDF (178 páginas, siete capítulos y tres apéndices) | [manuscrito/build/main.pdf](manuscrito/build/main.pdf) |
+| Tesis v3, fuentes LaTeX (compilan exactamente ese PDF) | [manuscrito/](manuscrito/README.md) |
+| Presentación v5, PDF (34 diapositivas) | [presentacion/Presentacion_Tesis_v5.pdf](presentacion/Presentacion_Tesis_v5.pdf) |
+| Presentación v5, fuentes Beamer para Overleaf | [presentacion/](presentacion/main.tex) |
+
+La versión v3 incorpora la retroalimentación de la revisión y las correcciones de la presentación v5: contexto demográfico con CONAPO y pirámide INEGI 1990–2025 (sección 1.1), alcance del estudio (1.5), definición de persona–ronda (5.1), razón por la que no se usan factores de expansión (5.2), distinción entre proporción y tasa con una aproximación por años-persona (ecuación 5.14 y cuadro 6.5), dirección del sesgo de los IC por folio y significado de los intervalos $[0,0]$ (5.7, 5.9 y 7.6), conclusiones y balance de hipótesis más concretos (7.1 y 7.3), y Resumen/Abstract alineados. No se rehicieron análisis ni se cambiaron estimaciones; la tasa por años-persona se calcula con los conteos ya publicados del cuadro 6.4. El Informe General de 204 páginas se conserva.
 
 ### Pregunta central vigente
 
@@ -16,7 +23,7 @@
 
 ## Pregunta y enfoque de la etapa anterior — 23 de octubre de 2026
 
-La pregunta y el título de trabajo de esta sección corresponden a la versión de 97 páginas y se conservan como antecedente de la reconstrucción editorial vigente.
+La pregunta y el título de trabajo de esta sección corresponden a la versión de 97 páginas y se conservan como antecedente de la versión vigente.
 
 > ¿En qué medida la incorporación a prestaciones económicas observadas en ENASEM representa una ampliación de la protección propia de los adultos mayores previamente sin recepción identificada, y cómo varían los montos recibidos según sus condiciones socioeconómicas y las prestaciones que ya tenían?
 
@@ -43,9 +50,10 @@ La pregunta y el título de trabajo de esta sección corresponden a la versión 
 | Fuentes originales intactas | data/raw/ |
 | Agregados completos, extracciones y ejecuciones | data/interim/ |
 | Bases analíticas y manifiestos | data/processed/ |
-| Bibliografía principal | [referencias.bib](investigacion/referencias.bib) |
+| Bibliografía de la tesis (APA 7) · catálogo documental | [bibliografia_apa7.tex](manuscrito/bibliografia_apa7.tex) · [referencias.bib](investigacion/referencias.bib) |
 | Antecedentes únicos | [notebooks históricos](investigacion/notas/notebooks_historicos/README.md) |
-| Fuentes LaTeX (versión anterior de cinco capítulos) y PDF vigente de siete capítulos | [Manuscrito](manuscrito/README.md) · [PDF](manuscrito/build/main.pdf) |
+| Tesis v3: fuentes LaTeX y PDF | [Manuscrito](manuscrito/README.md) · [PDF](manuscrito/build/main.pdf) |
+| Presentación v5: fuentes y PDF | [presentacion/](presentacion/Presentacion_Tesis_v5.pdf) |
 | Lógica, ejecución y tests | src/tesis_enasem/, scripts/ y tests/ |
 
 Los notebooks de trabajo permanecen juntos en notebooks/. Los once antecedentes se
@@ -110,8 +118,11 @@ No crear informes por notebook ni notebooks de ejemplo durante la organización.
 
 Cada capítulo completo se conserva en un único archivo .tex, directamente en
 manuscrito/capitulos/, sin subcarpetas ni archivos independientes por sección.
-manuscrito/main.tex reúne los cinco capítulos y los dos anexos. Los cuadros
-exportados permanecen en manuscrito/tablas/ y el PDF en manuscrito/build/.
+manuscrito/main.tex reúne los siete capítulos, el resumen, la bibliografía APA 7
+(manuscrito/bibliografia_apa7.tex) y los tres apéndices de manuscrito/anexos/.
+Los cuadros exportados permanecen en manuscrito/tablas/, las figuras en
+manuscrito/figuras/ y el PDF en manuscrito/build/. La presentación vive en
+presentacion/.
 Los exportadores actualizan bloques dentro del capítulo completo mediante
 tesis_enasem.project_paths; no recrean módulos separados.
 No volver a crear experiments/. Su única nota se conserva íntegra en
@@ -119,7 +130,7 @@ investigacion/notas/antecedente_protocolos_experimentos.md como antecedente,
 no como metodología vigente. Los notebooks futuros permanecen independientes
 en notebooks/ y todos aportan resultados al único resultados/INFORME_GENERAL.md.
 
-La consolidación de los 23 módulos conserva cinco capítulos y dos anexos completos.
+La consolidación de los 23 módulos (etapa anterior) conservó cinco capítulos y dos anexos completos; la versión vigente v3 tiene siete capítulos y tres apéndices.
 El PDF recompilado mantiene 110 páginas, con texto, imagen y enlaces idénticos
 al anterior en todas las páginas. Se validaron 50 claves bibliográficas y
 98 etiquetas; pasaron 122 pruebas. Las bases, notebooks, cuadros, figuras y

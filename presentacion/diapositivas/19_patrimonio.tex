@@ -1,0 +1,62 @@
+\begin{frame}[fragile]{Patrimonio basal e incorporación: Q1 $-$ Q4}
+
+\begin{columns}[T,onlytextwidth]
+\column{0.66\textwidth}
+\vspace{0.1cm}
+{\scriptsize\textcolor{coral}{\textbf{$\bullet$ cruda}}\quad\textcolor{teal}{\textbf{$\bullet$ ajustada}}\quad\color{ink!70} Q1 $-$ Q4 en el \% que se incorpora (pp, IC95)}\par\vspace{0.1cm}
+
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ink!30,dash pattern=on 2pt off 2pt] (1.571,0.35) -- (1.571,-3.108);
+\node[anchor=east,font=\scriptsize\bfseries,text=ink] at (-0.15,0.000) {K 2001--03};
+\draw[coral,line width=2pt,line cap=round] (0.660,0.130) -- (1.414,0.130);
+\fill[coral] (1.037,0.130) circle (0.075);
+\draw[teal,line width=2pt,line cap=round] (1.100,-0.130) -- (1.901,-0.130);
+\fill[teal] (1.493,-0.130) circle (0.075);
+
+\node[anchor=east,font=\scriptsize\bfseries,text=ink] at (-0.15,-0.550) {K 2012--15};
+\draw[coral,line width=2pt,line cap=round] (1.131,-0.420) -- (2.467,-0.420);
+\fill[coral] (1.823,-0.420) circle (0.075);
+\draw[teal,line width=2pt,line cap=round] (0.943,-0.680) -- (2.326,-0.680);
+\fill[teal] (1.650,-0.680) circle (0.075);
+
+\node[anchor=east,font=\scriptsize\bfseries,text=ink] at (-0.15,-1.100) {K 2018--21};
+\draw[coral,line width=2pt,line cap=round] (0.283,-0.970) -- (1.430,-0.970);
+\fill[coral] (0.849,-0.970) circle (0.075);
+\draw[teal,line width=2pt,line cap=round] (0.377,-1.230) -- (1.509,-1.230);
+\fill[teal] (0.943,-1.230) circle (0.075);
+
+\node[anchor=east,font=\scriptsize\bfseries,text=ink] at (-0.15,-1.650) {A 2003--12};
+\draw[coral,line width=2pt,line cap=round] (2.341,-1.520) -- (4.101,-1.520);
+\fill[coral] (3.206,-1.520) circle (0.075);
+\draw[teal,line width=2pt,line cap=round] (1.619,-1.780) -- (3.630,-1.780);
+\fill[teal] (2.640,-1.780) circle (0.075);
+
+\node[anchor=east,font=\scriptsize\bfseries,text=ink] at (-0.15,-2.200) {A 2012--15};
+\draw[coral,line width=2pt,line cap=round] (2.121,-2.070) -- (3.520,-2.070);
+\fill[coral] (2.813,-2.070) circle (0.075);
+\draw[teal,line width=2pt,line cap=round] (1.477,-2.330) -- (2.923,-2.330);
+\fill[teal] (2.200,-2.330) circle (0.075);
+
+\node[anchor=east,font=\scriptsize\bfseries,text=ink] at (-0.15,-2.750) {A 2015--18};
+\draw[coral,line width=2pt,line cap=round] (1.933,-2.620) -- (3.520,-2.620);
+\fill[coral] (2.719,-2.620) circle (0.075);
+\draw[teal,line width=2pt,line cap=round] (1.681,-2.880) -- (3.379,-2.880);
+\fill[teal] (2.546,-2.880) circle (0.075);
+
+\draw[ink!50] (0,-3.025) -- (4.400,-3.025);
+\draw[ink!50] (0.000,-3.025) -- ++(0,-0.06) node[below,font=\tiny,text=ink!70] {$-$10};
+\draw[ink!50] (0.786,-3.025) -- ++(0,-0.06) node[below,font=\tiny,text=ink!70] {$-$5};
+\draw[ink!50] (1.571,-3.025) -- ++(0,-0.06) node[below,font=\tiny,text=ink!70] {0};
+\draw[ink!50] (2.357,-3.025) -- ++(0,-0.06) node[below,font=\tiny,text=ink!70] {5};
+\draw[ink!50] (3.143,-3.025) -- ++(0,-0.06) node[below,font=\tiny,text=ink!70] {10};
+\draw[ink!50] (3.929,-3.025) -- ++(0,-0.06) node[below,font=\tiny,text=ink!70] {15};
+\end{tikzpicture}\end{center}
+\vspace{-0.2cm}
+\vspace{-0.1cm}
+\begin{pill}[coral]\footnotesize A la derecha de 0, el cuartil de menor patrimonio se incorpora más.\\ A: Q1 entra 4--10 pp más. K: sin gradiente claro.\end{pill}
+
+\column{0.32\textwidth}
+\begin{card}[sun]\footnotesize Q1--Q4 son posiciones relativas de \texttt{imp\_neto} dentro de la ronda basal, no pobreza.\\ \!El patrimonio es del entrevistado y su cónyuge.\end{card}\vspace{0.08cm}
+\begin{card}[lilac]\footnotesize Ajuste descriptivo por sexo $\times$ edad (60--64/65--69/70+) $\times$ escolaridad (0--5/6+). \\A 2015--18 con dos grupos de edad.\end{card}
+\end{columns}
+\end{frame}

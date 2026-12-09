@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths:
       - 'manuscrito/**/*.tex'
-      - 'investigacion/referencias.bib'
+      - 'manuscrito/figuras/**'
       - 'scripts/verify_compiled_thesis.py'
       - '.github/workflows/manuscrito.yml'
   workflow_dispatch:
@@ -38,8 +38,8 @@ jobs:
           python scripts/validate_manuscript.py
           cd manuscrito
           mkdir -p build
+          # Bibliografía APA 7 manual (thebibliography): no requiere BibTeX.
           pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
-          bibtex build/main
           for pass in 1 2 3 4 5; do
             pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
             if ! grep -q 'Label(s) may have changed' build/main.log; then break; fi
@@ -56,4 +56,3 @@ jobs:
             manuscrito/build/main.pdf
             manuscrito/build/main.log
             manuscrito/build/validacion_pdf.json
-            manuscrito/build/revision/calidad10/*.png

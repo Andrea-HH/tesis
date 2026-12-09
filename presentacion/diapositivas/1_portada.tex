@@ -1,0 +1,27 @@
+\begin{frame}[fragile,plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[coral] ([xshift=0.6cm,yshift=0.4cm]current page.north east) circle (2.6cm);
+  \fill[sun]   ([xshift=-2.6cm,yshift=-2.2cm]current page.north east) circle (0.9cm);
+  \fill[teal]  ([xshift=0.5cm,yshift=-1.3cm]current page.east) circle (1.2cm);
+  \fill[lilac] ([xshift=-5.0cm,yshift=0.35cm]current page.south east) circle (0.35cm);
+  \fill[ink]   ([xshift=-0.3cm,yshift=-4.6cm]current page.north east) circle (0.28cm);
+  \fill[sun!70] ([xshift=0.9cm,yshift=-0.3cm]current page.south west) circle (0.5cm);
+  \fill[teal]  ([xshift=-0.3cm,yshift=0.3cm]current page.north west) circle (1.5cm);
+  \fill[coral] ([xshift=1.75cm,yshift=-0.75cm]current page.north west) circle (0.3cm);
+
+  \node[anchor=south east,inner sep=0pt] at ([xshift=-0.55cm,yshift=0.45cm]current page.south east)
+    {\includegraphics[width=3.8cm]{figuras/logo_honores.png}};
+
+  % Bloque de texto centrado verticalmente
+  \node[anchor=west, inner sep=0pt, text width=0.62\paperwidth, align=left]
+    at ([xshift=1cm]current page.west) {%
+    {\LARGE\bfseries\color{ink}Pensiones y apoyos económicos en la vejez en México:}\par\vspace{0.1cm}
+    {\large\color{teal}\bfseries recepción, incorporación y poder adquisitivo en ENASEM, 2001--2021}\par\vspace{0.5cm}
+    {\bfseries Andrea Hernández Huerta}\par\vspace{0.15cm}
+    {\footnotesize Universidad de las Américas Puebla\\
+    Escuela de Ciencias · Departamento de Actuaría, Física y Matemáticas\\[3pt]
+    \textbf{Director:} Dr. Rubén Blancas Rivera\\
+    {\color{ink!70}San Andrés Cholula, Puebla · Otoño de 2026}\par}
+  };
+\end{tikzpicture}
+\end{frame}

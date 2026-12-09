@@ -1,0 +1,59 @@
+% Datos: INEGI, Censos de Población y Vivienda 2000 y 2020 (pirámide); 1990-2020 (serie) (población por grupo quinquenal y sexo,
+% serie histórica censal; % calculados sobre población con edad especificada; totales: 81 249 645 y 126 014 024).
+% Proyecciones: SGCONAPO (2023), Conciliación Demográfica 1950-2019 y Proyecciones de la Población 2020-2070.
+\begin{frame}[fragile]{Contexto}
+\begin{columns}[T,onlytextwidth]
+
+\column{0.46\textwidth}
+{\bfseries\color{ink}\small Pirámide de población, 1990 y 2025}\par
+{\scriptsize\color{ink!70}Barras: \% del total \quad
+\tikz[baseline=-0.6ex]\draw[ink,line width=0.8pt] (0,-0.08) rectangle (0.3,0.08); 1990 \quad
+\tikz[baseline=-0.6ex]\fill[teal!55] (0,-0.08) rectangle (0.3,0.08); 2025 \quad
+\tikz[baseline=-0.6ex]\fill[coral] (0,-0.08) rectangle (0.3,0.08); 60+ (2025)}\par\vspace{0.1cm}
+\begin{center}
+\begin{tikzpicture}[x=0.31cm,y=0.255cm]
+  % 2025 (relleno; INEGI, EIC 2025)
+  \foreach \i/\h/\m in {0/2.9/2.9,1/3.7/3.7,2/4.2/4.1,3/4.2/4.1,4/3.9/4.1,5/3.6/3.9,6/3.6/4.1,7/3.5/3.9,8/3.2/3.6,9/3.0/3.4,10/3.0/3.4,11/2.4/2.7,12/2.1/2.5,13/1.7/2.0,14/1.2/1.4,15/0.8/1.0,16/0.5/0.6,17/0.4/0.6}{
+    \ifnum\i>11 \def\cc{coral}\else\def\cc{teal!55}\fi
+    \fill[\cc] (-1.5,\i+0.08) rectangle ({-1.5-\h},\i+0.92);
+    \fill[\cc] (1.5,\i+0.08) rectangle ({1.5+\m},\i+0.92);
+  }
+  % 1990 (contorno)
+  \foreach \i/\h/\m in {0/6.39/6.23,1/6.61/6.47,2/6.48/6.39,3/5.89/6.07,4/4.63/5.07,5/3.78/4.15,6/3.19/3.48,7/2.74/2.93,8/2.11/2.22,9/1.8/1.88,10/1.44/1.53,11/1.14/1.21,12/0.95/1.04,13/0.7/0.76,14/0.49/0.54,15/0.34/0.39,16/0.22/0.27,17/0.2/0.27}{
+    \draw[ink,line width=0.6pt] (-1.5,\i+0.08) rectangle ({-1.5-\h},\i+0.92);
+    \draw[ink,line width=0.6pt] (1.5,\i+0.08) rectangle ({1.5+\m},\i+0.92);
+  }
+  \foreach \i/\l in {0/0--4,4/20--24,8/40--44,12/60--64,17/85+}{
+    \node[font=\tiny,text=ink!80] at (0,\i+0.5) {\l};}
+  \draw[coral,dash pattern=on 2pt off 1.5pt] (-8.2,12) -- (8.2,12);
+  \node[font=\tiny\bfseries,text=coral,anchor=south west] at (5.0,12.4) {60+};
+  \node[font=\scriptsize,text=ink!80] at (-5,-0.9) {Hombres};
+  \node[font=\scriptsize,text=ink!80] at (5,-0.9) {Mujeres};
+\end{tikzpicture}
+\end{center}
+
+\column{0.52\textwidth}
+{\bfseries\color{ink}\small Personas de 60+ como \% de la población}\par\vspace{0.05cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=6.1cm,xmin=1980,xmax=2075,ymin=0,ymax=38,
+  axis lines*=left,ymajorgrids,grid style={ink!10},tick label style={font=\scriptsize},
+  xtick={1990,2000,2010,2020,2030,2050,2070},xticklabel style={/pgf/number format/1000 sep={},rotate=0},
+  ylabel={\scriptsize \%},
+  nodes near coords,every node near coord/.append style={font=\tiny\bfseries,anchor=south east,/pgf/number format/fixed,/pgf/number format/precision=0}]
+  \fill[sun!25] (axis cs:2001,0) rectangle (axis cs:2021,38);
+  \node[font=\tiny,text=sun!60!black,anchor=north] at (axis cs:2011,37) {ENASEM 2001--2021};
+  \addplot[teal,line width=1.4pt,mark=*,mark size=1.6pt] coordinates{(1990,6.4)(2000,7.4)(2010,8.9)(2020,11.2)};
+  \addplot[coral,line width=1.4pt,dashed,mark=o,mark size=1.8pt] coordinates{(2030,15.0)(2050,24.1)(2070,34.2)};
+  \addplot[coral,line width=1pt,dashed,nodes near coords={}] coordinates{(2020,11.2)(2030,15.0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\vspace{-0.15cm}
+{\centering\scriptsize\textcolor{teal}{\textbf{---}} Conciliación demográfica (CONAPO) \quad \textcolor{coral}{\textbf{- -}} Proyección (CONAPO)\par}
+
+
+\end{columns}
+
+\src{Fuentes: pirámide, INEGI, Censo de Población y Vivienda 1990 y Encuesta Intercensal 2025. Personas de 60+, SGCONAPO (2023), Conciliación Demográfica de México 1950--2019 y Proyecciones de la Población de México 2020--2070.}
+\end{frame}
