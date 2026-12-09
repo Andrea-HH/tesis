@@ -1,5 +1,5 @@
 # Único repositorio: Andrea-HH/tesis. Se conservan archivos privados en local.
-# Solo las 368 rutas revisadas de diccionarios/cierre_publicacion.json se sincronizan.
+# Solo las 367 rutas revisadas de diccionarios/cierre_publicacion.json se sincronizan.
 # Para autorizar una ruta nueva: revisar contenido y actualizar manifiesto y esta lista.
 # No usar git add -f para archivos fuera del manifiesto.
 *
@@ -17,7 +17,6 @@
 !/.github/workflows/
 !/investigacion/notas/
 !/manuscrito/anexos/
-!/manuscrito/build/
 !/manuscrito/capitulos/
 !/manuscrito/figuras/
 !/manuscrito/imagenes/
@@ -77,8 +76,7 @@
 !/investigacion/notas/notebooks_historicos/README.md
 !/investigacion/referencias.bib
 !/manuscrito/README.md
-!/manuscrito/build/main.pdf
-!/manuscrito/build/validacion_pdf.json
+!/Tesis_Andrea_Hernandez_v3.pdf
 !/manuscrito/capitulos/01_introduccion.tex
 !/manuscrito/main.tex
 !/manuscrito/tablas/catalogo_cifras.tex
@@ -359,7 +357,7 @@
 !/manuscrito/tablas/cp1_muestras.tex
 !/manuscrito/tablas/cp1_rondas.tex
 !/manuscrito/tablas/cp1_transiciones.tex
-!/presentacion/Presentacion_Tesis_v5.pdf
+!/Presentacion_Tesis_v5.pdf
 !/presentacion/back/estilo.tex
 !/presentacion/back/paleta.tex
 !/presentacion/diapositivas/10_identificadores.tex

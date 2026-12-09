@@ -4,12 +4,12 @@
 
 **Entrega vigente (9 de diciembre de 2026):**
 
-| Archivo | Ubicación |
-|---|---|
-| Tesis v3, PDF (178 páginas, siete capítulos y tres apéndices) | [manuscrito/build/main.pdf](manuscrito/build/main.pdf) |
-| Tesis v3, fuentes LaTeX (compilan exactamente ese PDF) | [manuscrito/](manuscrito/README.md) |
-| Presentación v5, PDF (34 diapositivas) | [presentacion/Presentacion_Tesis_v5.pdf](presentacion/Presentacion_Tesis_v5.pdf) |
-| Presentación v5, fuentes Beamer para Overleaf | [presentacion/](presentacion/main.tex) |
+| | PDF (en la raíz del repositorio) | LaTeX (carpeta propia) |
+|---|---|---|
+| **Tesis v3** (178 páginas, siete capítulos y tres apéndices) | [Tesis_Andrea_Hernandez_v3.pdf](Tesis_Andrea_Hernandez_v3.pdf) | [manuscrito/](manuscrito/README.md) |
+| **Presentación v5** (34 diapositivas) | [Presentacion_Tesis_v5.pdf](Presentacion_Tesis_v5.pdf) | [presentacion/](presentacion/main.tex) |
+
+Cada carpeta LaTeX se sube tal cual a Overleaf y compila con pdfLaTeX.
 
 La versión v3 incorpora la retroalimentación de la revisión y las correcciones de la presentación v5: contexto demográfico con CONAPO y pirámide INEGI 1990–2025 (sección 1.1), alcance del estudio (1.5), definición de persona–ronda (5.1), razón por la que no se usan factores de expansión (5.2), distinción entre proporción y tasa con una aproximación por años-persona (ecuación 5.14 y cuadro 6.5), dirección del sesgo de los IC por folio y significado de los intervalos $[0,0]$ (5.7, 5.9 y 7.6), conclusiones y balance de hipótesis más concretos (7.1 y 7.3), y Resumen/Abstract alineados. No se rehicieron análisis ni se cambiaron estimaciones; la tasa por años-persona se calcula con los conteos ya publicados del cuadro 6.4. El Informe General de 204 páginas se conserva.
 
@@ -26,8 +26,8 @@ La versión v3 incorpora la retroalimentación de la revisión y las correccione
 
 | Necesito | Ubicación |
 |---|---|
-| Tesis v3: PDF y fuentes LaTeX | [PDF](manuscrito/build/main.pdf) · [manuscrito/](manuscrito/README.md) |
-| Presentación v5: PDF y fuentes Beamer | [PDF](presentacion/Presentacion_Tesis_v5.pdf) · [presentacion/](presentacion/main.tex) |
+| Tesis v3: PDF · LaTeX | [Tesis_Andrea_Hernandez_v3.pdf](Tesis_Andrea_Hernandez_v3.pdf) · [manuscrito/](manuscrito/README.md) |
+| Presentación v5: PDF · LaTeX | [Presentacion_Tesis_v5.pdf](Presentacion_Tesis_v5.pdf) · [presentacion/](presentacion/main.tex) |
 | Todos los resultados académicos, tablas y figuras | [Informe General](resultados/INFORME_GENERAL.md) ([PDF](resultados/INFORME_GENERAL.pdf)) · resultados/figuras/ |
 | Notebooks de análisis | notebooks/ (ver cuadro siguiente) |
 | Definiciones, contratos y metadatos | diccionarios/ |
@@ -60,7 +60,7 @@ export PYTHONPATH=src
 python -m pytest -q                      # pruebas sintéticas, sin microdatos
 python scripts/validate_notebooks.py
 python scripts/validate_manuscript.py
-python scripts/compile_manuscript.py     # tesis → manuscrito/build/main.pdf
+python scripts/compile_manuscript.py     # tesis → manuscrito/build/main.pdf (copiar a la raíz como PDF vigente)
 python scripts/build_report_pdf.py       # Informe General → PDF
 ```
 

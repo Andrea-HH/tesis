@@ -1,6 +1,6 @@
 # Manuscrito de tesis en LaTeX — tesis v3
 
-**Estado al 9 de diciembre de 2026 — tesis v3.** Estas fuentes compilan el [PDF vigente](build/main.pdf) de 178 páginas: siete capítulos, resumen/abstract, bibliografía APA 7 y tres apéndices. La pregunta central vigente está en [01_introduccion.tex](capitulos/01_introduccion.tex) y en el [README principal](../README.md). La presentación v5 que acompaña esta versión está en [presentacion/](../presentacion/Presentacion_Tesis_v5.pdf).
+**Estado al 9 de diciembre de 2026 — tesis v3.** Estas fuentes compilan el [PDF vigente](../Tesis_Andrea_Hernandez_v3.pdf) de 178 páginas: siete capítulos, resumen/abstract, bibliografía APA 7 y tres apéndices. La pregunta central vigente está en [01_introduccion.tex](capitulos/01_introduccion.tex) y en el [README principal](../README.md). La presentación v5 está en [Presentacion_Tesis_v5.pdf](../Presentacion_Tesis_v5.pdf) y su LaTeX en [presentacion/](../presentacion/main.tex).
 
 **Cambios de la v3 respecto de la versión de 175 páginas** (sin rehacer análisis ni cambiar estimaciones):
 
@@ -34,7 +34,7 @@ manuscrito/
   tablas/                        Cuadros y macros de cifras exportadas
   figuras/                       Figuras (paleta BrBG) y pirámide 1990–2025
   imagenes/                      Logotipo de portada
-  build/main.pdf                 PDF compilado (178 páginas)
+  build/                         Salida local de compilación (no versionada)
 ```
 
 Compilar con pdfLaTeX (no requiere BibTeX), por ejemplo desde `manuscrito/`: `latexmk -pdf -outdir=build main.tex`. Overleaf: subir la carpeta `manuscrito/` y compilar `main.tex` con pdfLaTeX.
