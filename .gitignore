@@ -1,5 +1,5 @@
 # Único repositorio: Andrea-HH/tesis. Se conservan archivos privados en local.
-# Solo las 387 rutas revisadas de diccionarios/cierre_publicacion.json se sincronizan.
+# Solo las 385 rutas revisadas de diccionarios/cierre_publicacion.json se sincronizan.
 # Para autorizar una ruta nueva: revisar contenido y actualizar manifiesto y esta lista.
 # No usar git add -f para archivos fuera del manifiesto.
 *
@@ -32,7 +32,6 @@
 !/.github/workflows/tests.yml
 !/.gitignore
 !/AGENTS.md
-!/Makefile
 !/README.md
 !/configs/base.yaml
 !/diccionarios/armonizacion_pensiones.json
@@ -125,7 +124,6 @@
 !/notebooks/08_TRANSICIONES_MONTOS_PENSIONARIOS.ipynb
 !/notebooks/09_INCORPORACION_PROTECCION_PROPIA.ipynb
 !/notebooks/10_CALIDAD_ESTADISTICA_DIVULGACION.ipynb
-!/pyproject.toml
 !/resultados/INFORME_GENERAL.md
 !/resultados/INFORME_GENERAL.pdf
 !/resultados/figuras/central09_diferencias_montos.png

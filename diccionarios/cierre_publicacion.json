@@ -5,7 +5,6 @@
     ".github/workflows/tests.yml",
     ".gitignore",
     "AGENTS.md",
-    "Makefile",
     "README.md",
     "configs/base.yaml",
     "diccionarios/armonizacion_pensiones.json",
@@ -161,7 +160,6 @@
     "presentacion/diapositivas/9_linea.tex",
     "presentacion/figuras/logo_honores.png",
     "presentacion/main.tex",
-    "pyproject.toml",
     "resultados/INFORME_GENERAL.md",
     "resultados/INFORME_GENERAL.pdf",
     "resultados/figuras/central09_diferencias_montos.png",
@@ -390,6 +388,7 @@
     "tests/test_workspace.py"
   ],
   "retirar_del_arbol_publico_al_publicar": [
+    "Makefile",
     "data/interim/.gitkeep",
     "data/processed/.gitkeep",
     "data/raw/.gitkeep",
@@ -523,6 +522,7 @@
     "manuscrito/tablas/titularidad_duplicacion.tex",
     "manuscrito/tablas/titularidad_rondas.tex",
     "manuscrito/tablas/trazabilidad_cp1.json",
+    "pyproject.toml",
     "requirements.txt",
     "resultados/figuras/contexto_documental__cobertura_estatal_brbg.png",
     "resultados/figuras/eda_independiente__comparativas__a_o_nac.png",
@@ -1510,7 +1510,7 @@
   "sincronizacion": {
     "repositorio": "Andrea-HH/tesis",
     "sistema": "Un único checkout; archivos públicos en sus rutas habituales y privados ignorados en local",
-    "seleccion": "Lista explícita de 387 rutas; no directorio público alternativo",
+    "seleccion": "Lista explícita de 385 rutas; no directorio público alternativo",
     "retiro": "Solo del índice, con git rm --cached; nunca borrar originales del disco",
     "historial": "La actualización ordinaria retira detalles del árbol vigente, pero conserva commits anteriores. Riesgo T8 previo no saneado; sin force push."
   }

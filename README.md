@@ -72,7 +72,8 @@ contributiva; ND no es negativa. No se recalcularon resultados por limpiar archi
 Python >=3.11:
 
 ```bash
-python -m pip install -e ".[notebooks,dev,manuscrito,documentacion]"
+python -m pip install pandas numpy scipy matplotlib seaborn scikit-learn statsmodels pyarrow pytest nbformat markdown-it-py pymupdf jupyterlab
+export PYTHONPATH=src
 python -m pytest -q
 python scripts/validate_notebooks.py
 python scripts/validate_manuscript.py
