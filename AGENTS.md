@@ -126,28 +126,10 @@ agregados evaluados. Mantener data/ privada/ignorada; no redistribuir microdatos
 documentos de terceros sin permiso ni celdas pequeñas sin evaluación de divulgación.
 No enviar credenciales, identificadores individuales ni documentos de terceros no autorizados.
 
-## Estado de migración y cierre de sesión
-Los históricos reemplazados del inventario auditado se retiraron por autorización
-expresa de la autora; se conservan las excepciones y el respaldo externo verificado.
-Todo retiro adicional exige autorización, inventario y equivalencia comprobada.
-No modificar los históricos para ocultar información ni actualizar el índice Git solo
-por mover archivos. Resumir cambios/validaciones/pendientes en README e informe;
-evidencia técnica en data/interim/migracion_proyecto.json, sin nuevos informes paralelos.
-
-
-## Registro de organización local (13/10/2026) y prioridad actual (23/10/2026)
-La autora autorizó la limpieza física conforme al manifiesto auditado y sus
-excepciones. No recrear docs/ ni reports/. Conservar los once antecedentes en
-investigacion/notas/notebooks_historicos/, las bases completas y un único informe
-y notebooks de trabajo independientes en una sola carpeta. La pausa de GitHub
-descrita en la organización del 13/10 era el estado de aquella etapa; la autora
-ha autorizado expresamente corregir ahora la documentación pública del enfoque.
-Los respaldos verificados son históricos externos, nunca otro flujo académico activo.
-Prioridad actual: mantener README y manuscrito alineados con la pregunta de
-primera vía observada frente a complementariedad y declarar el alcance del
-informe histórico. La versión PDF existente debe recompilarse tras cambiar
-fuentes LaTeX. No reactivar el proyecto predictivo ni alterar microdatos,
-estimaciones o archivos históricos por este ajuste editorial.
+## Retiros y cierre de sesión
+Todo retiro de archivos exige autorización de la autora y actualizar a la vez
+diccionarios/cierre_publicacion.json y .gitignore. Resumir cambios, validaciones
+y pendientes en README e Informe General, sin informes paralelos.
 
 ## Capítulos completos y antecedentes experimentales
 
