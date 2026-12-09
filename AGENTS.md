@@ -13,8 +13,9 @@ La investigación vigente estudia ENASEM 2001–2021: incorporación a primera
 vía propia observada K/A frente a complementariedad, recursos monetarios,
 diferencias socioeconómicas y heterogeneidad institucional, conservando
 trayectorias y sensibilidad a mortalidad/ausencia. Título vigente (tesis v3: PDF de
-178 páginas y siete capítulos, 09/12/2026, en manuscrito/build/main.pdf,
-compilado desde las fuentes de manuscrito/; presentación v5 en presentacion/):
+178 páginas y siete capítulos, 09/12/2026, Tesis_Andrea_Hernandez_v3.pdf en la
+raíz, compilado desde manuscrito/; presentación v5: Presentacion_Tesis_v5.pdf en la
+raíz y su LaTeX en presentacion/):
 «Pensiones y apoyos económicos en la vejez en México: recepción,
 incorporación y poder adquisitivo en ENASEM, 2001–2021». Pregunta central
 vigente (texto íntegro en README):
@@ -29,7 +30,8 @@ mayores previamente sin recepción identificada, y cómo varían los montos
 recibidos según sus condiciones socioeconómicas y las prestaciones que ya
 tenían?»
 Las fuentes LaTeX de manuscrito/ son las de la tesis v3 (siete capítulos) y
-reproducen manuscrito/build/main.pdf; recompilar tras cambiar fuentes.
+reproducen el PDF de la raíz; tras cambiar fuentes, recompilar (manuscrito/build/,
+no versionado) y reemplazar el PDF de la raíz.
 Los exportadores históricos de src/ y scripts/ que escriben en los archivos
 de cinco capítulos (03_datos_metodologia, 04_analisis_exploratorio_resultados,
 05_discusion_conclusiones) son antecedentes: no ejecutarlos sobre la v3.
@@ -77,10 +79,11 @@ válidos de las etapas previas. No adoptar nuevos outcomes o modelos sin solicit
 | Fuentes, literatura y notas documentales | investigacion/ |
 | Bibliografía de la tesis (APA 7, thebibliography) | manuscrito/bibliografia_apa7.tex |
 | Catálogo documental BibTeX | investigacion/referencias.bib |
-| Presentación (Beamer) y su PDF | presentacion/ |
+| LaTeX de la presentación (Beamer) | presentacion/ |
 | Redacción académica | manuscrito/capitulos/ |
 | Cuadro LaTeX exportado | manuscrito/tablas/ |
-| PDF y auxiliares locales | manuscrito/build/ |
+| PDF vigente de la tesis y de la presentación | raíz del repositorio |
+| Compilación y auxiliares locales (no versionados) | manuscrito/build/ |
 | Lógica reusable / ejecución / tests | src/tesis_enasem/ / scripts/ / tests/ |
 
 Antes de crear un archivo, busca una ubicación y producto existente para actualizar.
@@ -137,7 +140,7 @@ Cada capítulo completo se conserva en un único archivo .tex, directamente en
 manuscrito/capitulos/, sin subcarpetas ni archivos independientes por sección.
 manuscrito/main.tex reúne los siete capítulos, el resumen, la bibliografía y los
 tres apéndices de manuscrito/anexos/. Los cuadros exportados permanecen en
-manuscrito/tablas/, las figuras en manuscrito/figuras/ y el PDF en manuscrito/build/.
+manuscrito/tablas/ y las figuras en manuscrito/figuras/; el PDF vigente está en la raíz.
 Los exportadores actualizan bloques dentro del capítulo completo mediante
 tesis_enasem.project_paths; no recrean módulos separados.
 No volver a crear experiments/. Su única nota se conserva íntegra en

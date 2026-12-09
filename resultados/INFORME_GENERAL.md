@@ -4084,7 +4084,7 @@ El notebook 03 conserva resultados exhaustivos y ocho figuras comparativas; el i
 
 **Estado:** editorial; no se rehicieron análisis ni se modificaron estimaciones de este informe.
 
-La tesis v3 ([PDF de 178 páginas](../manuscrito/build/main.pdf), fuentes en `manuscrito/`) y la presentación v5 (`presentacion/`) sustituyen a la versión de 175 páginas. El único cálculo nuevo es una aproximación por años-persona que reutiliza los conteos publicados del cuadro de incorporación por situación inicial (filas de ambas negativas basales):
+La tesis v3 ([PDF de 178 páginas](../Tesis_Andrea_Hernandez_v3.pdf), fuentes en `manuscrito/`) y la presentación v5 ([PDF](../Presentacion_Tesis_v5.pdf), fuentes en `presentacion/`) sustituyen a la versión de 175 páginas. El único cálculo nuevo es una aproximación por años-persona que reutiliza los conteos publicados del cuadro de incorporación por situación inicial (filas de ambas negativas basales):
 
 $$\widehat{AP}\approx\frac{N_{\mathrm{obs}}+(N_{\mathrm{obs}}-I)}{2}\,\Delta t,\qquad \widehat\lambda=\frac{I}{\widehat{AP}}\times100.$$
 
